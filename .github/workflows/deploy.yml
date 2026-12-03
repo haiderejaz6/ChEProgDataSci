@@ -39,6 +39,7 @@ jobs:
           cp ontology.html _site/ontology.html
           cp archive.html _site/archive.html
           cp resources.html _site/resources.html
+          cp project.html _site/project.html
           cp favicon.png _site/favicon.png
           cp -r images _site/images
           cp -r assets _site/assets
