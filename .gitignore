@@ -1,1 +1,6 @@
 node_modules/
+
+# Manim render intermediates (the exported deck in manim/ is committed)
+manim/media/
+manim/slides/
+__pycache__/
