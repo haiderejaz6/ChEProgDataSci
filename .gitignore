@@ -4,3 +4,7 @@ node_modules/
 manim/media/
 manim/slides/
 __pycache__/
+
+# Site build output and notebook conversion cache (scripts/build_site.sh)
+_site/
+.nbcache/

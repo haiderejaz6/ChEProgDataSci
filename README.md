@@ -1,3 +1,18 @@
+## How the site is built
+
+Every push to `main` runs `.github/workflows/deploy.yml`, which calls `scripts/build_site.sh`
+and publishes `_site/` straight to GitHub Pages (Settings > Pages > Source: **GitHub Actions**;
+there is no `gh-pages` branch). Each notebook becomes a read page (`.html`), a slide deck
+(`.slides.html`) and the raw `.ipynb`. Converted notebooks are cached between runs, keyed on
+each notebook's contents, so a push converts only the notebooks it changed. Every top-level
+`.html` page is published automatically, so adding a page needs no workflow change.
+Edits to README files alone do not trigger a deploy. To build locally:
+
+```bash
+pip install -r requirements-site.txt
+scripts/build_site.sh      # then open _site/index.html
+```
+
 ## Reference ontology
 
 `ontology.html` browses the department's reference ontology for chemical engineering
@@ -45,7 +60,7 @@ The page is driven by `data/archive_fall25.json` (notebook cards and exam cards)
 rendered by `assets/js/archive.js`; nothing appears on the site until it has an entry
 there. To publish a past paper, see `archive/fall25/exams/README.md`. To freeze another
 term, copy the notebooks into `archive/<term>/`, add a matching JSON file and page, and
-extend the archive step in `.github/workflows/deploy.yml`.
+extend the archive section of `scripts/build_site.sh`.
 
 ## Manim decks (experimental)
 
@@ -54,7 +69,7 @@ extend the archive step in `.github/workflows/deploy.yml`.
 Code is typed on screen, run for real, and its output revealed. The first is T8, linked as
 **Manim slides (beta)** on its notebook card, next to the notebook, as an extra option for
 students who prefer that style. The exported reveal.js page and its video clips are
-committed, and `deploy.yml` copies them into the site. To edit or re-render, see `manim/README.md`.
+committed, and the site build copies them in. To edit or re-render, see `manim/README.md`.
 
 ## Run and present notebooks live (Binder + RISE)
 
@@ -66,7 +81,7 @@ and TAs can run cells, not just read a static export. `requirements.txt` and
 the classic notebook UI, plus the scientific stack the notebooks import: numpy, pandas,
 matplotlib, seaborn, scipy, scikit-learn, ipywidgets).
 
-RISE reads the same `slideshow.slide_type` cell metadata that `deploy.yml` already feeds
+RISE reads the same `slideshow.slide_type` cell metadata that the site build already feeds
 to `jupyter nbconvert --to slides` for the static `.slides.html` pages, so a notebook
 opened in Binder presents identically — just live. Click the toolbar's slideshow icon
 (or press Alt+R) to enter/exit presentation mode.
@@ -81,7 +96,7 @@ silently as an import error inside the launched notebook, not at build time.
 
 ## Resources
 
-`resources.html` lists extra lectures that support the semester project and sit outside the T-numbered topic sequence (currently `R1_GitHub_for_Semester_Projects.ipynb`). Resource notebooks live at the repo root like the others, so `deploy.yml` already builds their slides, read page and raw copy; they get a card on `resources.html` instead of `index.html`. Name them `R<n>_<Title>.ipynb`.
+`resources.html` lists extra lectures that support the semester project and sit outside the T-numbered topic sequence (currently `R1_GitHub_for_Semester_Projects.ipynb`). Resource notebooks live at the repo root like the others, so the site build already makes their slides, read page and raw copy; they get a card on `resources.html` instead of `index.html`. Name them `R<n>_<Title>.ipynb`.
 
 ## Disclaimer
 
