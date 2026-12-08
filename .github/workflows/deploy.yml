@@ -1,11 +1,26 @@
-name: Deploy Slides
+name: Deploy site
 
+# Builds the course site and publishes it straight to GitHub Pages
+# (Settings > Pages > Source must be "GitHub Actions").
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "**/README.md"
+      - README.md
+      - .gitignore
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push waits rather than cancelling a
+# deployment that is half done.
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -15,71 +30,34 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-site.txt
 
-      - name: Install dependencies
-        run: pip install jupyter nbconvert
+      - run: pip install -r requirements-site.txt
 
-      - name: Convert notebooks to slides, HTML, and copy raw notebooks
-        run: |
-          mkdir -p _site
-          for nb in *.ipynb; do
-            # Reveal.js slideshow (e.g. T1_ChemEng_Intro_Commented.slides.html)
-            jupyter nbconvert --to slides "$nb" --output-dir _site
-
-            # Static rendered "read" page (e.g. T1_ChemEng_Intro_Commented.html)
-            jupyter nbconvert --to html "$nb" --output-dir _site \
-              --HTMLExporter.theme=light
-
-            # Raw notebook, downloadable / openable in Colab or JupyterLite
-            cp "$nb" "_site/$nb"
-          done
-          cp index.html _site/index.html
-          cp outline.html _site/outline.html
-          cp ontology.html _site/ontology.html
-          cp archive.html _site/archive.html
-          cp resources.html _site/resources.html
-          cp project.html _site/project.html
-          cp favicon.png _site/favicon.png
-          cp -r images _site/images
-          cp -r assets _site/assets
-          cp -r data _site/data
-          # Experimental Manim decks: exported reveal.js page + its video clips
-          mkdir -p _site/manim
-          cp manim/*.html _site/manim/
-          cp -r manim/*_assets _site/manim/
-          echo "=== Files in _site ==="
-          ls -la _site/
-
-      - name: Build the Fall 2025 archive (frozen notebooks + past papers)
-        run: |
-          mkdir -p _site/archive/fall25/exams
-
-          # Frozen notebooks: same read page / slides / raw triplet as the live
-          # ones, but built from archive/fall25 so they never change.
-          for nb in archive/fall25/*.ipynb; do
-            [ -e "$nb" ] || continue
-            jupyter nbconvert --to slides "$nb" --output-dir _site/archive/fall25
-            jupyter nbconvert --to html "$nb" --output-dir _site/archive/fall25 \
-              --HTMLExporter.theme=light
-            cp "$nb" "_site/archive/fall25/$(basename "$nb")"
-          done
-
-          # Past papers: PDFs served as-is, exam notebooks also get a read page.
-          for nb in archive/fall25/exams/*.ipynb; do
-            [ -e "$nb" ] || continue
-            jupyter nbconvert --to html "$nb" --output-dir _site/archive/fall25/exams \
-              --HTMLExporter.theme=light
-          done
-          find archive/fall25/exams -maxdepth 1 -type f \
-            \( -name '*.pdf' -o -name '*.ipynb' \) \
-            -exec cp {} _site/archive/fall25/exams/ \;
-
-          echo "=== Files in _site/archive/fall25 ==="
-          ls -la _site/archive/fall25/ _site/archive/fall25/exams/
-
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
+      # Converted notebooks from earlier builds. Only notebooks whose contents
+      # changed are converted again; the rest are copied from here.
+      - uses: actions/cache@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./_site
+          path: .nbcache
+          key: nbcache-${{ hashFiles('requirements-site.txt') }}-${{ hashFiles('**/*.ipynb') }}
+          restore-keys: nbcache-${{ hashFiles('requirements-site.txt') }}-
+
+      - name: Build site
+        run: scripts/build_site.sh
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
