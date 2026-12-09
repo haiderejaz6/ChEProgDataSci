@@ -1,0 +1,1230 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>T8 Strings: concept explainer</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/theme/black.css">
+
+    <!-- Theme used for syntax highlighting of code -->
+    <!-- <link rel="stylesheet" href="lib/css/zenburn.css"> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/highlight/zenburn.css">
+    <!-- <link rel="stylesheet" href="index.css"> -->
+  <style>html,body,.reveal{background:#fbfaf7 !important}</style></head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/2a9ab0a4c2cfb509.mp4"
+          data-background-video-muted
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/6f4bb3392cb7d136.mp4"
+          >
+            <aside class="notes" data-markdown>Learning objective: format numbers into readable reports; clean, compare, search, split, and join text; use simple regular expressions to validate and extract values from instrument tags and log lines. Spans two classes.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/c30b7e9a083c3139.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/9d8d4b9a914ed022.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/8258cb544cd45f11.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/b8f263b522534438.mp4"
+          >
+            <aside class="notes" data-markdown>Order in the mini-language: fill and alignment, sign, width, grouping, precision, type. Formatting changes only how the value looks.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/3b103645460f9a31.mp4"
+          >
+            <aside class="notes" data-markdown>One row per presentation type. The same stored number can be shown many ways; the spec after the colon decides.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/5ecd01bbe1392101.mp4"
+          >
+            <aside class="notes" data-markdown>Scientific notation with two digits after the point: the right choice for very small or very large engineering values such as rate constants.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/5de3d254be696c0b.mp4"
+          >
+            <aside class="notes" data-markdown>Scientific notation with two digits after the point: the right choice for very small or very large engineering values such as rate constants.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/395bbb1562727be2.mp4"
+          >
+            <aside class="notes" data-markdown>The comma inserts thousands separators; .1f is fixed-point with one decimal.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/0b84dfa5784cc253.mp4"
+          >
+            <aside class="notes" data-markdown>The comma inserts thousands separators; .1f is fixed-point with one decimal.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/55aacec086e8646d.mp4"
+          >
+            <aside class="notes" data-markdown>.1% multiplies by 100, keeps one decimal and adds the percent sign.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/899fc8818801c052.mp4"
+          >
+            <aside class="notes" data-markdown>.1% multiplies by 100, keeps one decimal and adds the percent sign.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/d9d16bc8350e76c8.mp4"
+          >
+            <aside class="notes" data-markdown>d works only on integers and raises ValueError for a float. + forces a sign even for positive numbers, useful for deviations from a setpoint.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/b6870b53c37e122c.mp4"
+          >
+            <aside class="notes" data-markdown>d works only on integers and raises ValueError for a float. + forces a sign even for positive numbers, useful for deviations from a setpoint.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/01888c26e5195917.mp4"
+          >
+            <aside class="notes" data-markdown>The notebook's original cell: all five in one line. These are formatting choices only; the stored values are unchanged.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/06e4d0fcb30cdf4a.mp4"
+          >
+            <aside class="notes" data-markdown>The notebook's original cell: all five in one line. These are formatting choices only; the stored values are unchanged.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/f0150f0b497b6e31.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/408549d8dc517813.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 3.2e-03 | 88% | -2.5 | 1,500,000. 0.875 as .0% is 87.5 percent, rounded to 88; the + spec keeps the existing minus sign; a plain comma spec groups digits.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/deb169996f73ef52.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/bd0c23c2aa063714.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/8c153fccab2fcf20.mp4"
+          >
+            <aside class="notes" data-markdown>Each box is one character of the printed line. The width is the number of boxes; the alignment decides where the text sits; dots are padding spaces.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/9f45db9d42267c99.mp4"
+          >
+            <aside class="notes" data-markdown>The header row: Stream left-aligned in 10, then T and P right-aligned in 8 and 9.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/69cb8a732ccbd35d.mp4"
+          >
+            <aside class="notes" data-markdown>The header row: Stream left-aligned in 10, then T and P right-aligned in 8 and 9.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/2567c1fbb98482fa.mp4"
+          >
+            <aside class="notes" data-markdown>Same widths for the data rows, so the numbers sit under their headings. Width and precision combine: >8.1f is right-aligned in 8 with one decimal. This is the stream table from T5, now with aligned columns.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/101f461c67b2a72f.mp4"
+          >
+            <aside class="notes" data-markdown>Same widths for the data rows, so the numbers sit under their headings. Width and precision combine: >8.1f is right-aligned in 8 with one decimal. This is the stream table from T5, now with aligned columns.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/dbfea91b1e69c5ca.mp4"
+          >
+            <aside class="notes" data-markdown>A fill character goes before the alignment symbol. + joins strings and * repeats them, another way to draw a rule line.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/bae0b2d54266157f.mp4"
+          >
+            <aside class="notes" data-markdown>A fill character goes before the alignment symbol. + joins strings and * repeats them, another way to draw a rule line.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/833d41b49a85b6a0.mp4"
+          >
+            <aside class="notes" data-markdown>str.format predates f-strings and still appears in older code and libraries. Placeholders fill by position or by name; the same specs work after the colon.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/d3297d9ed99c62eb.mp4"
+          >
+            <aside class="notes" data-markdown>str.format predates f-strings and still appears in older code and libraries. Placeholders fill by position or by name; the same specs work after the colon.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/b82101857a3b36cb.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/6afc2c22cd966db3.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: B before A (placeholders by position); [   CO2] (three spaces, then CO2 right-aligned in 6); ===abab.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/235e89e139788bf4.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/ec2f77579df665ea.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/6ba05ad045f82749.mp4"
+          >
+            <aside class="notes" data-markdown>Text from a keyboard, a file or an instrument carries stray spaces and a trailing newline. Here they are made visible: dots are spaces, the return mark is the newline.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/e6ecfcfa3c00174d.mp4"
+          >
+            <aside class="notes" data-markdown>repr shows the invisible characters: the fastest way to debug a comparison that should match but does not. strip also accepts characters to remove, e.g. strip('*').</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/6f8ec3fd9bce899e.mp4"
+          >
+            <aside class="notes" data-markdown>repr shows the invisible characters: the fastest way to debug a comparison that should match but does not. strip also accepts characters to remove, e.g. strip('*').</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/7b58eb357605e959.mp4"
+          >
+            <aside class="notes" data-markdown>Normalizing case before comparing ('Ethanol', 'ETHANOL', 'ethanol') is standard practice for user input.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/d6654d713b6295e5.mp4"
+          >
+            <aside class="notes" data-markdown>Normalizing case before comparing ('Ethanol', 'ETHANOL', 'ethanol') is standard practice for user input.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/2955a39d915325d9.mp4"
+          >
+            <aside class="notes" data-markdown>title capitalizes every word; capitalize only the first letter of the whole string.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/3a88ba2d06d38cd1.mp4"
+          >
+            <aside class="notes" data-markdown>title capitalizes every word; capitalize only the first letter of the whole string.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/d2514c582a268471.mp4"
+          >
+            <aside class="notes" data-markdown>Strings are immutable. strip() and lower() build new strings; unless you assign the result, it is thrown away and the name still points at the original. This is the bug in the next activity.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/79dfb786fa588274.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/b1d4952158d4131c.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: prints Not found: ' Water'. strip and lower return new strings and the results are discarded, so component is unchanged.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/64b3a30ebb88ac1c.mp4"
+          >
+            <aside class="notes" data-markdown>The fix, run for real. Chaining the calls on one line is idiomatic.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/6a4e0be7cbc48908.mp4"
+          >
+            <aside class="notes" data-markdown>The fix, run for real. Chaining the calls on one line is idiomatic.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/a172e3ad15e85aaf.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/ab2e7ea979b4ddf7.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/5e08032f03111fc6.mp4"
+          >
+            <aside class="notes" data-markdown>Every character is stored as a number, its code point (ord). Digits come first, then uppercase, then lowercase. Comparison and sorting use these numbers.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/a67c3834f78f51bf.mp4"
+          >
+            <aside class="notes" data-markdown>== compares exactly; 'w' and 'W' are different characters.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/2b5fc8858be38e82.mp4"
+          >
+            <aside class="notes" data-markdown>== compares exactly; 'w' and 'W' are different characters.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/d476ef741b62bb9e.mp4"
+          >
+            <aside class="notes" data-markdown>Lexicographic: compare the first characters; if equal, the second, and so on.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/421fd81f0ab9168f.mp4"
+          >
+            <aside class="notes" data-markdown>Lexicographic: compare the first characters; if equal, the second, and so on.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/d323dbc87a537de6.mp4"
+          >
+            <aside class="notes" data-markdown>Every uppercase letter comes before every lowercase letter, so mixed-case sorting looks wrong until you pass key=str.lower.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/05bcc26c1460522c.mp4"
+          >
+            <aside class="notes" data-markdown>Every uppercase letter comes before every lowercase letter, so mixed-case sorting looks wrong until you pass key=str.lower.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/d091f148fe6c9fb8.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/baa88865c454f88f.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: True, True, True. 'Z' is 90 and 'a' is 97. '10' < '9' because '1' (49) is less than '9' (57); the comparison never reaches the 0.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/fae6c1b7e9c55a1e.mp4"
+          >
+            <aside class="notes" data-markdown>Walk through it character by character. The first difference decides. Convert the number part with int() before sorting, or zero-pad the tags.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/b99ba5e70c604b6d.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/2dde5ebf4107b85a.mp4"
+          >
+            <aside class="notes" data-markdown>ISA tags: the first letters encode what is measured and what the device does (T temperature, I indicate, C control).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/573943317813d68e.mp4"
+          >
+            <aside class="notes" data-markdown>Positions are zero-based, exactly like list indices. 'IC' sits at positions 1-2.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/9fc70a279cfc464b.mp4"
+          >
+            <aside class="notes" data-markdown>Positions are zero-based, exactly like list indices. 'IC' sits at positions 1-2.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/6ec5c5cf7439304d.mp4"
+          >
+            <aside class="notes" data-markdown>count returns how many times the substring appears, without overlaps.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/c81a10a01af08739.mp4"
+          >
+            <aside class="notes" data-markdown>count returns how many times the substring appears, without overlaps.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/4077caaa4e26cdc9.mp4"
+          >
+            <aside class="notes" data-markdown>find gives the first position, or -1 when the substring is missing, so it is safe inside an if. index is the same but raises ValueError when missing.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/2270d149bb3f09dd.mp4"
+          >
+            <aside class="notes" data-markdown>find gives the first position, or -1 when the substring is missing, so it is safe inside an if. index is the same but raises ValueError when missing.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/018547fec20004f9.mp4"
+          >
+            <aside class="notes" data-markdown>rfind searches from the right. Both accept optional start and end positions.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/80de9f011c9a62b1.mp4"
+          >
+            <aside class="notes" data-markdown>rfind searches from the right. Both accept optional start and end positions.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/609b75692b787c30.mp4"
+          >
+            <aside class="notes" data-markdown>tag[:3] is the function letters, tag[4:7] the loop number. Stop index excluded.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/590c488f2f270d8c.mp4"
+          >
+            <aside class="notes" data-markdown>tag[:3] is the function letters, tag[4:7] the loop number. Stop index excluded.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/49a1c25d01a28825.mp4"
+          >
+            <aside class="notes" data-markdown>startswith and endswith check the ends; they accept a tuple of options.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/899658827111696c.mp4"
+          >
+            <aside class="notes" data-markdown>startswith and endswith check the ends; they accept a tuple of options.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/bcf2850ad9510316.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/8b48d4d56edd2858.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 4 2 101, then True 1. After lower(), the tag starts with 'tic'.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/bbf009dcc66baa97.mp4"
+          >
+            <aside class="notes" data-markdown>Class break. Covered so far: number formatting, field widths and alignment, stripping and case, comparing strings, searching.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/300c2b0ce359e644.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/b9a853764619ff32.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/29f543861c64ceb2.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/a0308eb42bc4c16f.mp4"
+          >
+            <aside class="notes" data-markdown>Parsing text into numbers is the everyday use: clean, split on the field separator, split each field on the key-value separator, convert with float, store in a dictionary (T6).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/0dce4c3bc1228ae4.mp4"
+          >
+            <aside class="notes" data-markdown>replace swaps every occurrence and returns a new string, as always.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/c25b7ff5c198ea43.mp4"
+          >
+            <aside class="notes" data-markdown>replace swaps every occurrence and returns a new string, as always.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/40916e3b550fe65b.mp4"
+          >
+            <aside class="notes" data-markdown>split(',') splits on every comma; the separator itself is dropped.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/8f2f613df40d25c5.mp4"
+          >
+            <aside class="notes" data-markdown>split(',') splits on every comma; the separator itself is dropped.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/e6e7c213b3e31b7f.mp4"
+          >
+            <aside class="notes" data-markdown>Split each field on the colon, convert the fraction with float, store in a dict. The values are now numbers you can calculate with.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/964cf8b11d57ae67.mp4"
+          >
+            <aside class="notes" data-markdown>Split each field on the colon, convert the fraction with float, store in a dict. The values are now numbers you can calculate with.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/3d402464fa6e23ba.mp4"
+          >
+            <aside class="notes" data-markdown>join is called on the separator, not on the list, and every item must already be a string. ', '.join(map(str, numbers)) handles numbers.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/160880b5ca7b7285.mp4"
+          >
+            <aside class="notes" data-markdown>join glues with the separator between items. Numbers must become strings first.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/521d4f0322d76d29.mp4"
+          >
+            <aside class="notes" data-markdown>join glues with the separator between items. Numbers must become strings first.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/9e710a317d208900.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/ac416cce6c31e555.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: ['350', '', '352'] (an explicit separator keeps the empty field, a missing reading); ['350', '352'] (whitespace splitting collapses runs and trims); ['a', 'b:c'] (maxsplit of 1).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/a8df1a3becf263a0.mp4"
+          >
+            <aside class="notes" data-markdown>Two commas in a row mean an empty field between them: a missing reading. split() with no argument treats any run of whitespace as one separator.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/f39c466567555a24.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/266ed20cb8e16a25.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/b5704a2823ec8097.mp4"
+          >
+            <aside class="notes" data-markdown>partition always returns exactly three parts, so unpacking never fails, even when the separator is missing (sep and the last part are then empty strings). rpartition splits at the last occurrence, handy for file extensions.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/70799ed4daf46365.mp4"
+          >
+            <aside class="notes" data-markdown>partition always returns exactly three parts, so unpacking never fails, even when the separator is missing (sep and the last part are then empty strings). rpartition splits at the last occurrence, handy for file extensions.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/3a4ac28b49611568.mp4"
+          >
+            <aside class="notes" data-markdown>No separator: the whole string comes back as the first part, the other two are empty.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/88e29dbeb05fa772.mp4"
+          >
+            <aside class="notes" data-markdown>No separator: the whole string comes back as the first part, the other two are empty.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/3beec85581e18e6a.mp4"
+          >
+            <aside class="notes" data-markdown>splitlines cuts at each newline (the return marks) and handles \r\n too, so it is safer than split('\n') on files from different operating systems.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/dcb9b86d57be95d8.mp4"
+          >
+            <aside class="notes" data-markdown>splitlines cuts at each newline (the return marks) and handles \r\n too, so it is safer than split('\n') on files from different operating systems.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/c2d4d650e25a78bd.mp4"
+          >
+            <aside class="notes" data-markdown>isdigit, isalpha, isalnum, isspace, isupper and islower all return False for an empty string. They look at characters, not at whether text is a number.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/3104ec06cc2eacb3.mp4"
+          >
+            <aside class="notes" data-markdown>isdigit, isalpha, isalnum, isspace, isupper and islower all return False for an empty string. They look at characters, not at whether text is a number.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/ddbd2e713b490e51.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/e3a5a76608d032d9.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: True False False. The point and the minus sign are not digits.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/f255aeaa5541643a.mp4"
+          >
+            <aside class="notes" data-markdown>isdigit is True only when every character is a digit. The robust way to ask whether text is a number is to try float(text) and catch ValueError, which T9 covers.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/16822f372e2b97c9.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/92ff4ff7144e53d4.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/ee6d393505fd6fd0.mp4"
+          >
+            <aside class="notes" data-markdown>Building blocks: character classes such as \d (digit), \w (word character), \s (whitespace), [A-Z] (a range); quantifiers *, +, ? and {n,m}. Colours: blue for the letter part, amber for the dash, green for the digit part. The same colours are used on the tags next.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/4fed1db4998c4bc7.mp4"
+          >
+            <aside class="notes" data-markdown>fullmatch needs the entire string to fit. Read each tag against the colours: where the colours run out or a box turns red, the match fails.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/897556786755f1b6.mp4"
+          >
+            <aside class="notes" data-markdown>fullmatch returns a match object when the whole string fits, otherwise None. A raw string keeps the backslash in \d for the re module.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/0dbd7802fa3833ca.mp4"
+          >
+            <aside class="notes" data-markdown>fullmatch returns a match object when the whole string fits, otherwise None. A raw string keeps the backslash in \d for the re module.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/4e6f760306e22e28.mp4"
+          >
+            <aside class="notes" data-markdown>The notebook's loop. None counts as False in an if, so the match object doubles as a yes/no answer. Regular expressions are the standard tool for validating tags, dates or chemical formulas.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/475cc1e8736d7173.mp4"
+          >
+            <aside class="notes" data-markdown>The notebook's loop. None counts as False in an if, so the match object doubles as a yes/no answer. Regular expressions are the standard tool for validating tags, dates or chemical formulas.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/e8baaebb6f950386.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/1ed82f048926dbae.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: TI-100 True; TIC-1000 False (four digits, and fullmatch needs the whole string); T-100 False (only one letter); PDI-007 True (leading zeros are digits).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/52ff4e6cf0a9a2c0.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/7406966b59173c87.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/d813dc089828d2c8.mp4"
+          >
+            <aside class="notes" data-markdown>findall with no groups returns a list of every matched string. The date and time are skipped because they have no decimal point.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/4a8548a498105eb6.mp4"
+          >
+            <aside class="notes" data-markdown>findall with no groups returns a list of every matched string. The date and time are skipped because they have no decimal point.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/039b28abedb42796.mp4"
+          >
+            <aside class="notes" data-markdown>search returns a match object for the first hit, or None, so check before calling group. group(0) is the whole match (amber box), group(1) the bracketed part (purple). Convert it with float to calculate with it.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/615353f035111c1d.mp4"
+          >
+            <aside class="notes" data-markdown>search returns a match object for the first hit, or None, so check before calling group. group(0) is the whole match (amber box), group(1) the bracketed part (purple). Convert it with float to calculate with it.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/672af731af257559.mp4"
+          >
+            <aside class="notes" data-markdown>re.sub replaces every match. Each amber run of spaces becomes a single space.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/1e56a83aec42b559.mp4"
+          >
+            <aside class="notes" data-markdown>re.sub replaces every match. Each amber run of spaces becomes a single space.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/dc7b758013bddc25.mp4"
+          >
+            <aside class="notes" data-markdown>re.split cuts wherever the pattern matches, here at either separator.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/af445d862b6ad91f.mp4"
+          >
+            <aside class="notes" data-markdown>re.split cuts wherever the pattern matches, here at either separator.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/08d7acf6a6977de5.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/2b965374715d8edf.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: prints ['350', '2', '5', '10']. \d+ matches runs of digits only, so each decimal point splits a number in two (four red boxes).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/5d2c86acf0e96541.mp4"
+          >
+            <aside class="notes" data-markdown>The fix: digits, an optional point, more digits. Two green boxes, two numbers. A pattern should be as specific as the data require.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/8b53e9091992aa83.mp4"
+          >
+            <aside class="notes" data-markdown>The fix: digits, an optional point, more digits. Two green boxes, two numbers. A pattern should be as specific as the data require.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/fc198f8f0f6f1d86.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/1a624d00e9f05e70.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/eb131f05c99fdb08.mp4"
+          >
+            <aside class="notes" data-markdown>This is data cleaning, the unglamorous step that takes most of the time in real data science. Grey lines are skipped; for the others the value after the comma is kept and the unit dropped.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/5a919e6ffa199a0b.mp4"
+          >
+            <aside class="notes" data-markdown>The raw log: a comment, messy spacing, a blank line. splitlines gives five lines.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/8a3fa703e8e75b01.mp4"
+          >
+            <aside class="notes" data-markdown>The raw log: a comment, messy spacing, a blank line. splitlines gives five lines.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/b6c8e6bd791b5c88.mp4"
+          >
+            <aside class="notes" data-markdown>Step 1: splitlines breaks the text into lines; strip detects blank lines; an if with continue (T3) skips blanks and comments. repr shows the messy spacing that is left.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/3d166dedd6406666.mp4"
+          >
+            <aside class="notes" data-markdown>Step 1: splitlines breaks the text into lines; strip detects blank lines; an if with continue (T3) skips blanks and comments. repr shows the messy spacing that is left.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/6361a42fca45be78.mp4"
+          >
+            <aside class="notes" data-markdown>Step 2 on one line: split at the comma, take the second part, split on whitespace to drop the unit, convert with float. split() also gets rid of the stray spaces.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/019a17a839170f96.mp4"
+          >
+            <aside class="notes" data-markdown>Step 2 on one line: split at the comma, take the second part, split on whitespace to drop the unit, convert with float. split() also gets rid of the stray spaces.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/65d464162635d929.mp4"
+          >
+            <aside class="notes" data-markdown>The whole loop from the notebook. T9 reads the same kind of text from an actual file, and pandas then does much of this in one call for well-formed tables.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/36ad5aae5f3bae6d.mp4"
+          >
+            <aside class="notes" data-markdown>The whole loop from the notebook. T9 reads the same kind of text from an actual file, and pandas then does much of this in one call for well-formed tables.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/143f7975b454230d.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/a47226514fe8737c.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: float('----') raises ValueError and the whole loop stops, losing every later reading. Fixes: check the value with a regex before converting, or wrap the conversion in try/except and skip bad lines, the first topic of T9.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T8_Strings_Processing_explainer-light_assets/f77d5b72bd103c65.mp4"
+          >
+            <aside class="notes" data-markdown>Lab practice: parse a composition string into a dictionary, validate a list of instrument tags with a regex, and clean a messy lab log into a formatted report. Next lecture: T9, files and exceptions.</aside>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/notes.js"></script>
+
+    <!-- To include plugins, see: https://revealjs.com/plugins/ -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/markdown.js"></script>
+
+    <!-- <script src="index.js"></script> -->
+    <script>
+      Reveal.initialize({
+        /// The list of RevealJS plugins.
+        plugins: [ RevealMarkdown, RevealNotes ],
+        // The "normal" size of the presentation, aspect ratio will
+        // be preserved when the presentation is scaled to fit different
+        // resolutions. Can be specified using percentage units.
+        width: '100%',
+        height: '100%',
+        // Factor of the display size that should remain empty around
+        // the content
+        margin: 0.04,
+        // Bounds for smallest/largest possible scale to apply to content
+        minScale: 0.2,
+        maxScale: 2.0,
+        // Display presentation control arrows
+        controls: true,
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: true,
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+        // Display a presentation progress bar
+        progress: true,
+        // Display the page number of the current slide
+        // - true:    Show slide number
+        // - false:   Hide slide number
+        //
+        // Can optionally be set as a string that specifies the number formatting:
+        // - "h.v":   Horizontal . vertical slide number (default)
+        // - "h/v":   Horizontal / vertical slide number
+        // - "c":   Flattened slide number
+        // - "c/t":   Flattened slide number / total slides
+        //
+        // Alternatively, you can provide a function that returns the slide
+        // number for the current slide. The function should take in a slide
+        // object and return an array with one string [slideNumber] or
+        // three strings [n1,delimiter,n2]. See #formatSlideNumber().
+        slideNumber: 'c/t',
+        // Can be used to limit the contexts in which the slide number appears
+        // - "all":      Always show the slide number
+        // - "print":    Only when printing to PDF
+        // - "speaker":  Only in the speaker view
+        showSlideNumber: 'all',
+        // Use 1 based indexing for # links to match slide number (default is zero
+        // based)
+        hashOneBasedIndex: false,
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: false,
+        // Enable support for jump-to-slide navigation shortcuts
+        jumpToSlide: true,
+        // Push each slide change to the browser history.  Implies `hash: true`
+        history: false,
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+        // Optional function that blocks keyboard events when retuning false
+        //
+        // If you set this to 'focused', we will only capture keyboard events
+        // for embedded decks when they are in focus
+        keyboardCondition: null,
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+        // Enable the slide overview mode
+        overview: true,
+        // Vertical centering of slides
+        center: true,
+        // Enables touch navigation on devices with touch input
+        touch: true,
+        // Loop the presentation
+        loop: false,
+        // Change the presentation direction to be RTL
+        rtl: false,
+        // Changes the behavior of our navigation directions.
+        //
+        // "default"
+        // Left/right arrow keys step between horizontal slides, up/down
+        // arrow keys step between vertical slides. Space key steps through
+        // all slides (both horizontal and vertical).
+        //
+        // "linear"
+        // Removes the up/down arrows. Left/right arrows step through all
+        // slides (both horizontal and vertical).
+        //
+        // "grid"
+        // When this is enabled, stepping left/right from a vertical stack
+        // to an adjacent vertical stack will land you at the same vertical
+        // index.
+        //
+        // Consider a deck with six slides ordered in two vertical stacks:
+        // 1.1    2.1
+        // 1.2    2.2
+        // 1.3    2.3
+        //
+        // If you're on slide 1.3 and navigate right, you will normally move
+        // from 1.3 -> 2.1. If "grid" is used, the same navigation takes you
+        // from 1.3 -> 2.3.
+        navigationMode: 'default',
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+        // Turns fragments on and off globally
+        fragments: true,
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: true,
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+        // Flags if we should show a help overlay when the question-mark
+        // key is pressed
+        help: true,
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+        // Global override for autolaying embedded media (video/audio/iframe)
+        // - null:   Media will only autoplay if data-autoplay is present
+        // - true:   All media will autoplay, regardless of individual setting
+        // - false:  No media will autoplay, regardless of individual setting
+        autoPlayMedia: null,
+        // Global override for preloading lazy-loaded iframes
+        // - null:   Iframes with data-src AND data-preload will be loaded when within
+        //           the viewDistance, iframes with only data-src will be loaded when visible
+        // - true:   All iframes with data-src will be loaded when within the viewDistance
+        // - false:  All iframes with data-src will be loaded only when visible
+        preloadIframes: null,
+        // Can be used to globally disable auto-animation
+        autoAnimate: true,
+        // Optionally provide a custom element matcher that will be
+        // used to dictate which elements we can animate between.
+        autoAnimateMatcher: null,
+        // Default settings for our auto-animate transitions, can be
+        // overridden per-slide or per-element via data arguments
+        autoAnimateEasing: 'ease',
+        autoAnimateDuration: 1.0,
+        autoAnimateUnmatched: true,
+        // CSS properties that can be auto-animated. Position & scale
+        // is matched separately so there's no need to include styles
+        // like top/right/bottom/left, width/height or margin.
+        autoAnimateStyles: ['opacity', 'color', 'background-color', 'padding', 'font-size', 'line-height', 'letter-spacing', 'border-width', 'border-color', 'border-radius', 'outline', 'outline-offset'],
+        // Controls automatic progression to the next slide
+        // - 0:      Auto-sliding only happens if the data-autoslide HTML attribute
+        //           is present on the current slide or fragment
+        // - 1+:     All slides will progress automatically at the given interval
+        // - false:  No auto-sliding, even if data-autoslide is present
+        autoSlide: 0,
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+        // Use this method for navigation when auto-sliding (defaults to navigateNext)
+        autoSlideMethod: null,
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+        // Opens links in an iframe preview overlay
+        // Add `data-preview-link` and `data-preview-link="false"` to customize each link
+        // individually
+        previewLinks: false,
+        // Exposes the reveal.js API through window.postMessage
+        postMessage: true,
+        // Dispatches all reveal.js events to the parent window through postMessage
+        postMessageEvents: false,
+        // Focuses body when page changes visibility to ensure keyboard shortcuts work
+        focusBodyOnPageVisibilityChange: true,
+        // Transition style
+        transition: 'none', // none/fade/slide/convex/concave/zoom
+        // Transition speed
+        transitionSpeed: 'default', // default/fast/slow
+        // Transition style for full page slide backgrounds
+        backgroundTransition: 'none', // none/fade/slide/convex/concave/zoom
+        // The maximum number of pages a single slide can expand onto when printing
+        // to PDF, unlimited by default
+        pdfMaxPagesPerSlide: Number.POSITIVE_INFINITY,
+        // Prints each fragment on a separate slide
+        pdfSeparateFragments: true,
+        // Offset used to reduce the height of content within exported PDF pages.
+        // This exists to account for environment differences based on how you
+        // print to PDF. CLI printing options, like phantomjs and wkpdf, can end
+        // on precisely the total height of the document whereas in-browser
+        // printing has to end one pixel before.
+        pdfPageHeightOffset: -1,
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+        // The display mode that will be used to show slides
+        display: 'block',
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000
+      });
+      // Override SPACE to play / pause the video
+      Reveal.addKeyBinding(
+        {
+          keyCode: 32,
+          key: 'SPACE',
+          description: 'Play / pause video'
+        },
+        () => {
+          var currentVideos = Reveal.getCurrentSlide().slideBackgroundContentElement.getElementsByTagName("video");
+          if (currentVideos.length > 0) {
+            if (currentVideos[0].paused == true) currentVideos[0].play();
+            else currentVideos[0].pause();
+          } else {
+            Reveal.next();
+          }
+        }
+      );
+    </script>
+  
+<a id="theme-switch" href="#" title="Switch light / dark" style="position:fixed;top:10px;right:14px;z-index:50;
+ font:16px/1 sans-serif;padding:6px 9px;border-radius:6px;text-decoration:none;opacity:.55;
+ color:#1f2328;background:#fbfaf7;border:1px solid #1f232833">☾</a>
+<script>
+(function () {
+  var a = document.getElementById("theme-switch");
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    try { localStorage.setItem("explainer-theme", JSON.stringify(
+      {theme: "dark", day: new Date().toDateString()})); } catch (_) {}
+    location.href = "T8_Strings_Processing_explainer-dark.html" + location.hash;
+  });
+})();
+</script>
+</body>
+</html>
