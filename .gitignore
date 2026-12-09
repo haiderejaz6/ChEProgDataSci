@@ -1,6 +1,7 @@
 node_modules/
 
-# Manim render intermediates (the exported deck in manim/ is committed)
+# Concept explainer render intermediates (the exported decks are committed)
+explainers/_render/
 manim/media/
 manim/slides/
 __pycache__/

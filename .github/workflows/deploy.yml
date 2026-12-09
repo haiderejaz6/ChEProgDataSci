@@ -44,10 +44,13 @@ jobs:
           cp -r images _site/images
           cp -r assets _site/assets
           cp -r data _site/data
-          # Experimental Manim decks: exported reveal.js page + its video clips
+          # Concept explainers: theme-picker page + light/dark reveal.js decks and their clips
+          mkdir -p _site/explainers
+          cp explainers/*.html _site/explainers/
+          cp -r explainers/*_assets _site/explainers/
+          # Old Manim deck URL, kept as a redirect to the explainer
           mkdir -p _site/manim
           cp manim/*.html _site/manim/
-          cp -r manim/*_assets _site/manim/
           echo "=== Files in _site ==="
           ls -la _site/
 
