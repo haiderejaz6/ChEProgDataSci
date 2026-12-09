@@ -47,14 +47,16 @@ there. To publish a past paper, see `archive/fall25/exams/README.md`. To freeze 
 term, copy the notebooks into `archive/<term>/`, add a matching JSON file and page, and
 extend the archive step in `.github/workflows/deploy.yml`.
 
-## Manim decks (experimental)
+## Concept explainers
 
-`manim/` holds animated versions of selected lectures, made with
+`explainers/` holds animated versions of selected lectures, made with
 [Manim](https://www.manim.community/) and [manim-slides](https://github.com/jeertmans/manim-slides).
-Code is typed on screen, run for real, and its output revealed. The first is T8, linked as
-**Manim slides (beta)** on its notebook card, next to the notebook, as an extra option for
-students who prefer that style. The exported reveal.js page and its video clips are
-committed, and `deploy.yml` copies them into the site. To edit or re-render, see `manim/README.md`.
+Each idea gets a coloured picture of what happens to the string or number, then a short code
+chunk whose real output appears on the next click. The first is T8, linked as **Concept explainer**
+on its notebook card, next to the notebook. The page picks a light or dark deck by the viewer's
+clock. The exported decks and their video clips are committed, and `deploy.yml` copies them into
+the site. `manim/T8_Strings_Processing_manim.html` only redirects the first version's link. To edit or
+re-render, see `explainers/README.md`.
 
 ## Run and present notebooks live (Binder + RISE)
 
