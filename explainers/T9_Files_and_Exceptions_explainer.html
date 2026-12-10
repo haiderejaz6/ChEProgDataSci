@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>T9 Files and Exceptions: concept explainer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = JSON.parse(localStorage.getItem("explainer-theme") || "null");
+    if (saved && saved.day === new Date().toDateString()) theme = saved.theme;
+  } catch (_) {}
+  var q = new URLSearchParams(location.search).get("theme");
+  if (q === "light" || q === "dark") theme = q;
+  if (!theme) {
+    var h = new Date().getHours();
+    theme = (h >= 7 && h < 19) ? "light" : "dark";
+  }
+  location.replace("T9_Files_and_Exceptions_explainer-" + theme + ".html" + location.hash);
+})();
+</script>
+</head>
+<body style="font-family:sans-serif;padding:2rem">
+<p>Opening the concept explainer: <a href="T9_Files_and_Exceptions_explainer-light.html">light</a> or <a href="T9_Files_and_Exceptions_explainer-dark.html">dark</a>.</p>
+</body>
+</html>

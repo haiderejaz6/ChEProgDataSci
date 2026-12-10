@@ -1,0 +1,1296 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>T9 Files and Exceptions: concept explainer</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/theme/black.css">
+
+    <!-- Theme used for syntax highlighting of code -->
+    <!-- <link rel="stylesheet" href="lib/css/zenburn.css"> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/highlight/zenburn.css">
+    <!-- <link rel="stylesheet" href="index.css"> -->
+  <style>html,body,.reveal{background:#fbfaf7 !important}</style></head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/2a2b29aa024accbb.mp4"
+          data-background-video-muted
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/a974671974393bb6.mp4"
+          >
+            <aside class="notes" data-markdown>Learning objective: save and load process data as text, JSON, and CSV files, handle errors with try, except, else, and finally instead of crashing, read a traceback, and load a CSV into a pandas DataFrame to select, filter, and summarize it. Teaches KA-01. Spans two class meetings.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/d30716186171f299.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/c36211c0b42c948b.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/d484551ad5b467fb.mp4"
+          >
+            <aside class="notes" data-markdown>Files outlive the program, which is the whole point: data survive after the kernel stops. The with statement is a context manager: it guarantees the file is closed, which flushes buffered data to disk; a file left open may be incomplete.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/67b8d5fd0a5a85e2.mp4"
+          >
+            <aside class="notes" data-markdown>Modes: 'r' read (the default), 'w' write (creates the file or empties an existing one), 'a' append (adds to the end), and a 'b' suffix for binary data.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/f6ce3f87080fe590.mp4"
+          >
+            <aside class="notes" data-markdown>Three timed temperature readings as (time, kelvin) tuples, the data we will save.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/460e4b4641f6b850.mp4"
+          >
+            <aside class="notes" data-markdown>Three timed temperature readings as (time, kelvin) tuples, the data we will save.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/82977d49e71a0e1d.mp4"
+          >
+            <aside class="notes" data-markdown>After the with block, the file is closed (f.closed is True) and its contents are on disk. The card is read back from the real file. Note the newline we wrote ourselves.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/b119cb529fba6f10.mp4"
+          >
+            <aside class="notes" data-markdown>After the with block, the file is closed (f.closed is True) and its contents are on disk. The card is read back from the real file. Note the newline we wrote ourselves.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/4de76df1ac00de4a.mp4"
+          >
+            <aside class="notes" data-markdown>The notebook's full cell. Opening with 'w' again starts the file afresh, so the header is written once. One f-string per reading, each ending in a newline. The file appears in the notebook's working folder.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/d675f6bda188f8c9.mp4"
+          >
+            <aside class="notes" data-markdown>The notebook's full cell. Opening with 'w' again starts the file afresh, so the header is written once. One f-string per reading, each ending in a newline. The file appears in the notebook's working folder.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/134f870d8681f173.mp4"
+          >
+            <aside class="notes" data-markdown>write takes exactly one string and returns the number of characters written. Without the newline, everything runs together on one line.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/3449f3fc2fa402cb.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/67a2de65bba93aaf.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: only 08:45,356.1. Opening with 'w' truncates the file to empty before writing, so the first two readings are lost. To keep them, open the second time with 'a' (append). A classic way to destroy a day of logged data.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/ba45afb6e5514a55.mp4"
+          >
+            <aside class="notes" data-markdown>What happened on disk: the second open with 'w' emptied the file before writing.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/100e8faa65a54456.mp4"
+          >
+            <aside class="notes" data-markdown>The fix: append mode keeps what is there and adds to the end.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/a93e1678b2446676.mp4"
+          >
+            <aside class="notes" data-markdown>The fix: append mode keeps what is there and adds to the end.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/2dd9600bc36119c3.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/d10e037f5081a2f2.mp4"
+          >
+            <aside class="notes" data-markdown>Iterating over the file object reads one line at a time, so even a file larger than memory can be processed.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/efe68d0aeade80a3.mp4"
+          >
+            <aside class="notes" data-markdown>readline returns one line including its newline (repr shows the \n) and moves the cursor to the start of the next line.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/305a527f92772af4.mp4"
+          >
+            <aside class="notes" data-markdown>readline returns one line including its newline (repr shows the \n) and moves the cursor to the start of the next line.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/9409685b1aa95530.mp4"
+          >
+            <aside class="notes" data-markdown>The next readline continues from where the last one stopped. Without with, close the file yourself.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/f0ff4c2b5bccb99a.mp4"
+          >
+            <aside class="notes" data-markdown>The next readline continues from where the last one stopped. Without with, close the file yourself.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/9586d90885c9ea9b.mp4"
+          >
+            <aside class="notes" data-markdown>The same strip and split from T8, applied to each line of the file.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/248dc503aee9d9e8.mp4"
+          >
+            <aside class="notes" data-markdown>The notebook's cell. readline advances past the header, and the for loop continues from there, one line per pass. At the end the cursor sits at the end of the file.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/72a1cf4f6ca9ddc2.mp4"
+          >
+            <aside class="notes" data-markdown>The notebook's cell. readline advances past the header, and the for loop continues from there, one line per pass. At the end the cursor sits at the end of the file.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/efab30e1b73676b6.mp4"
+          >
+            <aside class="notes" data-markdown>f.read() returns the whole file as one string and f.readlines() a list of lines; both load everything at once. Looping over f reads one line at a time.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/54f3a1f0d5b0eb3a.mp4"
+          >
+            <aside class="notes" data-markdown>f.read() returns the whole file as one string and f.readlines() a list of lines; both load everything at once. Looping over f reads one line at a time.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/d6c82f7770e060f9.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/7ffb56d657f3f404.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: prints 0 readings. The comprehension already consumed the file, so the second pass over f starts at the end and finds nothing. Fix: use len(vals), or f.seek(0) and skip the header again.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/48213c2ff3ec12d6.mp4"
+          >
+            <aside class="notes" data-markdown>Why: the file object keeps one read position. The comprehension moved it to the end, and the second loop starts from there.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/9d1207e0a7abdfd9.mp4"
+          >
+            <aside class="notes" data-markdown>The simplest fix. f.seek(0) would also rewind the cursor to the start of the file. Updating a file in place is awkward; write a modified copy and os.replace the original.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/b3379af0c6314379.mp4"
+          >
+            <aside class="notes" data-markdown>The simplest fix. f.seek(0) would also rewind the cursor to the start of the file. Updating a file in place is awkward; write a modified copy and os.replace the original.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/3559fd28925115eb.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/45b585f9d647890a.mp4"
+          >
+            <aside class="notes" data-markdown>Serialization means turning an in-memory object into a sequence of characters or bytes that can be saved or sent; deserialization rebuilds it. JSON supports dictionaries with string keys, lists, strings, numbers, True/False, and None.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/dfd08dfd3b6fc3cf.mp4"
+          >
+            <aside class="notes" data-markdown>JSON is language-neutral and human-readable: the standard format for web APIs and configuration files. The T6 flowsheet saves directly as JSON.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/aecb4407555483ea.mp4"
+          >
+            <aside class="notes" data-markdown>dumps gives the JSON text as a string. Note the double quotes: JSON always uses them.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/a2340336a5f14352.mp4"
+          >
+            <aside class="notes" data-markdown>dumps gives the JSON text as a string. Note the double quotes: JSON always uses them.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/7e08d1534f777f9f.mp4"
+          >
+            <aside class="notes" data-markdown>dump writes the same text into a file. Any editor can open it.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/d5e59d9c79a24418.mp4"
+          >
+            <aside class="notes" data-markdown>dump writes the same text into a file. Any editor can open it.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/a60eb0716adb7cff.mp4"
+          >
+            <aside class="notes" data-markdown>load rebuilds the dictionary, nested dict included; it compares equal to the original.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/553632eb990ff581.mp4"
+          >
+            <aside class="notes" data-markdown>load rebuilds the dictionary, nested dict included; it compares equal to the original.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/8e6edbc32703b56b.mp4"
+          >
+            <aside class="notes" data-markdown>indent pretty-prints: one key per line, nested levels indented.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/15d52098b7e432bb.mp4"
+          >
+            <aside class="notes" data-markdown>indent pretty-prints: one key per line, nested levels indented.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/3b38895e1633783c.mp4"
+          >
+            <aside class="notes" data-markdown>Python's pickle module serializes almost any object, but loading a pickle can execute arbitrary code, so never unpickle data from a source you do not trust; prefer JSON for data exchange.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/807d05786f22f58e.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/c2123e6b7285d7f1.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: {'T_range_K': [300, 400], '1': 'one'}. JSON has no tuple type, so the tuple returns as a list, and JSON keys must be strings, so the integer key 1 comes back as '1'. The round trip is not always exact.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/01f30b5802e9bb54.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/aa8294943efac311.mp4"
+          >
+            <aside class="notes" data-markdown>Without try, the first error ends the program and prints a traceback.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/3e25d30f61c8a2ae.mp4"
+          >
+            <aside class="notes" data-markdown>Dividing by zero raises ZeroDivisionError. Uncaught, it stops the cell.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/ae828eb90503ff35.mp4"
+          >
+            <aside class="notes" data-markdown>Dividing by zero raises ZeroDivisionError. Uncaught, it stops the cell.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/353c851fe4684420.mp4"
+          >
+            <aside class="notes" data-markdown>Converting text that is not a number raises ValueError. The last line of the error names the type and gives a message.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/e6f5c6acff958a8a.mp4"
+          >
+            <aside class="notes" data-markdown>Converting text that is not a number raises ValueError. The last line of the error names the type and gives a message.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/ac39a0de11b85170.mp4"
+          >
+            <aside class="notes" data-markdown>With try, control jumps to the first except clause whose type matches and then continues after the try statement; the rest of the try block is skipped.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/ac237e3de8636174.mp4"
+          >
+            <aside class="notes" data-markdown>Now with n_total = 0: the division raises, print(x) is skipped, and control jumps to except.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/3934f4169da80f2b.mp4"
+          >
+            <aside class="notes" data-markdown>On click the lines that actually run light up in order, recorded from the real run. Nothing fails, so the except block is skipped (dimmed).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/fe9b4136072d2df4.mp4"
+          >
+            <aside class="notes" data-markdown>On click the lines that actually run light up in order, recorded from the real run. Nothing fails, so the except block is skipped (dimmed).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/99c77003a1e6ab00.mp4"
+          >
+            <aside class="notes" data-markdown>Now the division raises (red), the return in try never finishes, and control jumps to the matching except. The function returns None instead of crashing.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/b3555856ef06148b.mp4"
+          >
+            <aside class="notes" data-markdown>Now the division raises (red), the return in try never finishes, and control jumps to the matching except. The function returns None instead of crashing.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/c6671af4af666f6a.mp4"
+          >
+            <aside class="notes" data-markdown>To find out what a function can raise, check its documentation, or trigger the error deliberately in a notebook.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/36ad71ac1aecebab.mp4"
+          >
+            <aside class="notes" data-markdown>as e binds the exception object; printing it shows the message.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/a776c5b57c43e7cd.mp4"
+          >
+            <aside class="notes" data-markdown>as e binds the exception object; printing it shows the message.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/02e1a54a64802e08.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/a88fa227a4332242.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: x_A = 0.50, then Total cannot be zero, then 'abc' is not a number. float('abc') raises ValueError before any division; float('0') succeeds and the division raises ZeroDivisionError. The list stands in for three calls to input(). Click through: one pass per input.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/9027dff9f8ab0f65.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: x_A = 0.50, then Total cannot be zero, then 'abc' is not a number. float('abc') raises ValueError before any division; float('0') succeeds and the division raises ZeroDivisionError. The list stands in for three calls to input(). Click through: one pass per input.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/e93335d3eb4dcd66.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: x_A = 0.50, then Total cannot be zero, then 'abc' is not a number. float('abc') raises ValueError before any division; float('0') succeeds and the division raises ZeroDivisionError. The list stands in for three calls to input(). Click through: one pass per input.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/472b09ada9e33abe.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/593b5deb49261607.mp4"
+          >
+            <aside class="notes" data-markdown>Raising an exception is how a function refuses bad input loudly instead of returning a nonsense value.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/fd98c56ef3a529db.mp4"
+          >
+            <aside class="notes" data-markdown>Valid input: the check passes and the function returns.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/51743405894c315e.mp4"
+          >
+            <aside class="notes" data-markdown>Valid input: the check passes and the function returns.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/97ab04ee7c617b3f.mp4"
+          >
+            <aside class="notes" data-markdown>Impossible input: the function refuses loudly. Choose a fitting built-in type (ValueError for a bad value, TypeError for a wrong type) and a message that says what was wrong. Good candidates: negative absolute temperature, mass fraction above 1, negative flow.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/e24c22d7cfd53223.mp4"
+          >
+            <aside class="notes" data-markdown>Impossible input: the function refuses loudly. Choose a fitting built-in type (ValueError for a bad value, TypeError for a wrong type) and a message that says what was wrong. Good candidates: negative absolute temperature, mass fraction above 1, negative flow.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/ef34c3f745f6ca1a.mp4"
+          >
+            <aside class="notes" data-markdown>else holds code that should run only when the try succeeded, which keeps the try block minimal. finally is for clean-up that must happen regardless; the with statement is essentially a built-in try/finally for files.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/a028f145970ded51.mp4"
+          >
+            <aside class="notes" data-markdown>The notebook's concept cell (with the print added). to_kelvin raises, so the rest of try and the else block are skipped; except runs, then finally.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/45bc46a3777bf708.mp4"
+          >
+            <aside class="notes" data-markdown>The notebook's concept cell (with the print added). to_kelvin raises, so the rest of try and the else block are skipped; except runs, then finally.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/1c51f83520eae414.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/5ec4d4447aa3d509.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: converted, then T_K = 298.15, then check complete. No exception, so except is skipped, else runs, and finally runs last. Compare with the previous slide, where except ran and else was skipped, but finally still ran.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/dbd6cfb78684ad13.mp4"
+          >
+            <aside class="notes" data-markdown>Class break. Covered so far: writing and reading text files, JSON, try and except, else, finally, and raise.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/b2ffdb841b378696.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/8e39a5bcef5456b1.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/4a4f192f4829dbe3.mp4"
+          >
+            <aside class="notes" data-markdown>If a function raises and does not catch the exception, the function's frame is removed from the call stack (T4) and the exception passes to its caller, then the caller's caller, and so on: stack unwinding.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/4eb75ff72c3b8153.mp4"
+          >
+            <aside class="notes" data-markdown>An empty stream: total is 0.0, so the first call to mass_fraction divides by zero. Nothing catches it, so the error escapes every function. The full traceback is on the next slides.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/ce88a17ee350cc0b.mp4"
+          >
+            <aside class="notes" data-markdown>An empty stream: total is 0.0, so the first call to mass_fraction divides by zero. Nothing catches it, so the error escapes every function. The full traceback is on the next slides.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/d0680294f3de98bf.mp4"
+          >
+            <aside class="notes" data-markdown>Each call pushes a frame on the call stack; each return pops it. An uncaught exception pops frames one by one, looking for an except that matches.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/6d1904313fa337e3.mp4"
+          >
+            <aside class="notes" data-markdown>The traceback lists every frame it passed through, outermost first. The bottom line gives the type and message; the frame just above it is where the error was raised; the frames above that show how execution got there.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/6c714f520bdaf875.mp4"
+          >
+            <aside class="notes" data-markdown>Which function actually raised the error, and where would you put the check that prevents it?</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/e6d4d4758b26bb52.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: mass_fraction raised ZeroDivisionError (the last frame), called from the comprehension inside stream_report, called from the top-level print. The best place for a check is stream_report, right after computing total. The error surfaced in one function but the cause is the data passed to another.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/7a2332bb514b3ee2.mp4"
+          >
+            <aside class="notes" data-markdown>The fix: reject the bad data where it enters, with a message that names the real problem. Teach students to read tracebacks before asking for help.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/b146123aa06f48d6.mp4"
+          >
+            <aside class="notes" data-markdown>The fix: reject the bad data where it enters, with a message that names the real problem. Teach students to read tracebacks before asking for help.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/f88a17af5cae55ec.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/82fc8f79fd86c016.mp4"
+          >
+            <aside class="notes" data-markdown>Opening with newline='' is what the csv documentation asks for, to avoid blank lines between rows on Windows.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/03195d048a40eaac.mp4"
+          >
+            <aside class="notes" data-markdown>csv.writer quotes a field that contains the delimiter, so 'Coal, bituminous' is written in double quotes and will be read back as one field.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/ec16c76b8df3a714.mp4"
+          >
+            <aside class="notes" data-markdown>csv.writer quotes a field that contains the delimiter, so 'Coal, bituminous' is written in double quotes and will be read back as one field.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/2eab6ba11ea80fc4.mp4"
+          >
+            <aside class="notes" data-markdown>csv.reader returns every field as a string; numbers still need float.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/7a0b977e9659bb18.mp4"
+          >
+            <aside class="notes" data-markdown>csv.reader returns every field as a string; numbers still need float.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/2e715d5fb35e3408.mp4"
+          >
+            <aside class="notes" data-markdown>A quoted field may contain the delimiter. csv reads the quotes as a wrapper; split(',') does not know about quotes and cuts at every comma.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/68d8fad7f419858b.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/e8b9083aad85a13e.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: the coal row splits into three fields, ['"Coal', ' bituminous"', '30.0'], because split does not understand quoting. The csv module exists precisely for this; commas inside fields are common in names and addresses.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/8ac44a11151b3f7f.mp4"
+          >
+            <aside class="notes" data-markdown>csv.DictReader reads each row as a dictionary keyed by the header, which is often clearer. For anything beyond small files, pandas reads CSVs in one call and converts numbers automatically.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/af0ae1cd095b5ead.mp4"
+          >
+            <aside class="notes" data-markdown>csv.DictReader reads each row as a dictionary keyed by the header, which is often clearer. For anything beyond small files, pandas reads CSVs in one call and converts numbers automatically.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/c030e7a4ead54890.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/06a8fa266b0eea7d.mp4"
+          >
+            <aside class="notes" data-markdown>A DataFrame is essentially the T7 sensor table with names on the columns and rows, plus a different type allowed in each column.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/5648cd6b55f729cf.mp4"
+          >
+            <aside class="notes" data-markdown>A DataFrame from a dictionary of columns: six fuels, three columns. The fuel values are approximate higher heating values, fine for illustration.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/fa4d3642098431a6.mp4"
+          >
+            <aside class="notes" data-markdown>A DataFrame from a dictionary of columns: six fuels, three columns. The fuel values are approximate higher heating values, fine for illustration.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/a1898683cb47a547.mp4"
+          >
+            <aside class="notes" data-markdown>Columns have names; rows have an index (0 to 5 here, because none was given). Each column can hold a different type. A single column is a Series.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/80fb02b5ed6ec97b.mp4"
+          >
+            <aside class="notes" data-markdown>to_csv writes a DataFrame back to disk. index=False leaves out the 0 to 5 row labels.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/a30a810b36c43ee9.mp4"
+          >
+            <aside class="notes" data-markdown>to_csv writes a DataFrame back to disk. index=False leaves out the 0 to 5 row labels.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/90888c353034a25b.mp4"
+          >
+            <aside class="notes" data-markdown>read_csv infers numeric columns, handles quoting, and has options for separators, headers, skipped rows, and missing values (empty fields become NaN). head shows the first rows.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/c36a7b97ea3d6b9e.mp4"
+          >
+            <aside class="notes" data-markdown>read_csv infers numeric columns, handles quoting, and has options for separators, headers, skipped rows, and missing values (empty fields become NaN). head shows the first rows.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/8c0fe36d4114f817.mp4"
+          >
+            <aside class="notes" data-markdown>shape is (rows, columns). dtypes shows that read_csv turned the heating values into float64 on its own; text columns are object (or str).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/6ddfb12b39fc2dd8.mp4"
+          >
+            <aside class="notes" data-markdown>shape is (rows, columns). dtypes shows that read_csv turned the heating values into float64 on its own; text columns are object (or str).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/42f0879f70911042.mp4"
+          >
+            <aside class="notes" data-markdown>describe summarizes numeric columns: count, mean, std, min, quartiles, max.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/d6e2afd66bcf962c.mp4"
+          >
+            <aside class="notes" data-markdown>describe summarizes numeric columns: count, mean, std, min, quartiles, max.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/6291db499835df47.mp4"
+          >
+            <aside class="notes" data-markdown>A Series supports the same vectorized arithmetic and methods as a NumPy array: mean, max, idxmax.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/19bb4032b109cf6a.mp4"
+          >
+            <aside class="notes" data-markdown>A Series supports the same vectorized arithmetic and methods as a NumPy array: mean, max, idxmax.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/25601a457b6104f6.mp4"
+          >
+            <aside class="notes" data-markdown>Sneak peek, T-16.03.01 Fuel Classification and Characterisation (KA-16).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/b3840e6e7280a46a.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/cadb6cb9d311d75c.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 141.8, then Hydrogen, then 3. idxmax returns the row label of the maximum, and loc[row, column] reads one cell. Per kilogram hydrogen wins by far, but per cubic meter it is poor, which is why storage is its main problem.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/f32ec03f03bee6ff.mp4"
+          >
+            <aside class="notes" data-markdown>Where the answers come from in the table.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/899745670dc5a522.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/4b39e6f9979b1928.mp4"
+          >
+            <aside class="notes" data-markdown>loc selects by row and column label, iloc by integer position.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/daad86796b10be56.mp4"
+          >
+            <aside class="notes" data-markdown>This time the index is the component names, so rows can be selected by name. The K-values are rough illustrative numbers.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/b46a5c5c3f9c2c82.mp4"
+          >
+            <aside class="notes" data-markdown>This time the index is the component names, so rows can be selected by name. The K-values are rough illustrative numbers.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/676d863dbe1238b0.mp4"
+          >
+            <aside class="notes" data-markdown>loc[row label, column label] reads one cell.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/8addd77e539d6a87.mp4"
+          >
+            <aside class="notes" data-markdown>loc[row label, column label] reads one cell.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/ee53fba9dcb1c168.mp4"
+          >
+            <aside class="notes" data-markdown>Assigning to a new column name adds it, computed element-wise for every row: each K divided by the K of p-xylene. Relative volatility: the larger it is, the easier distillation separates the pair.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/a2d373c951ce11d4.mp4"
+          >
+            <aside class="notes" data-markdown>Assigning to a new column name adds it, computed element-wise for every row: each K divided by the K of p-xylene. Relative volatility: the larger it is, the easier distillation separates the pair.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/1a6e6b8c6fa2d74b.mp4"
+          >
+            <aside class="notes" data-markdown>The new column is computed for every row at once. The mask is a column of True/False; indexing with it keeps the True rows.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/5d14d2aaab76f079.mp4"
+          >
+            <aside class="notes" data-markdown>Now the mask: one True or False per row.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/61ef74085422bea1.mp4"
+          >
+            <aside class="notes" data-markdown>Indexing with the mask keeps the True rows only.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/fd6ad1d4248d47b2.mp4"
+          >
+            <aside class="notes" data-markdown>Comparing a column gives a boolean Series, the mask, labelled by the same index.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/4e7d620fac7a8470.mp4"
+          >
+            <aside class="notes" data-markdown>Comparing a column gives a boolean Series, the mask, labelled by the same index.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/ee31ec36d0191c6f.mp4"
+          >
+            <aside class="notes" data-markdown>Exactly the NumPy pattern with labels attached.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/d19f410d64208901.mp4"
+          >
+            <aside class="notes" data-markdown>Exactly the NumPy pattern with labels attached.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/0adf6e5fdfa0123f.mp4"
+          >
+            <aside class="notes" data-markdown>sort_values orders rows by a column; iloc[0] is the first row by position, and .name is its index label.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/58549fe235f0b16f.mp4"
+          >
+            <aside class="notes" data-markdown>sort_values orders rows by a column; iloc[0] is the first row by position, and .name is its index label.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/6ac5340475be8c92.mp4"
+          >
+            <aside class="notes" data-markdown>Sneak peek, T-07.02.02 McCabe-Thiele Method (KA-07).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/d1c0bd5c81ebf3bd.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/3cbcd8852e67f307.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 2.46 and 2.33: benzene from toluene is slightly easier, with a higher relative volatility, though both are comfortable separations. A whole column design starts from numbers like these.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/c15534809ee20827.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/c31bdd675c3b1bdf.mp4"
+          >
+            <aside class="notes" data-markdown>This ties the lecture together: a function (T4) wraps a pandas read in a try block, catches the one exception the caller can do something about, and returns None as a clear signal.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/b407e76f7d641ce0.mp4"
+          >
+            <aside class="notes" data-markdown>Two outcomes, one function. Other errors (a malformed file, a missing column) are deliberately not caught, so they surface with a full traceback.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/ff9cf8a37fd6fd20.mp4"
+          >
+            <aside class="notes" data-markdown>reactor_log.txt is a CSV in all but name, since read_csv cares about content, not the extension. The file exists, so except is skipped and the summary prints.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/e1ee702b900ec097.mp4"
+          >
+            <aside class="notes" data-markdown>reactor_log.txt is a CSV in all but name, since read_csv cares about content, not the extension. The file exists, so except is skipped and the summary prints.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/84b488f71141cc6a.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/711faa3c8fb2f5bd.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: it prints the friendly 'No file named ...' message and then None. Without try, read_csv raises FileNotFoundError with a long traceback and stops the notebook. The caller can test for None and decide what to do, for example ask for another path.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/4106a7ee4f888993.mp4"
+          >
+            <aside class="notes" data-markdown>For comparison: the same mistake without try. The notebook stops here. The same structure is the start of every data pipeline the remaining lectures build.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/3205ed9f5059cc71.mp4"
+          >
+            <aside class="notes" data-markdown>For comparison: the same mistake without try. The notebook stops here. The same structure is the start of every data pipeline the remaining lectures build.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="T9_Files_and_Exceptions_explainer-light_assets/7750964c91479588.mp4"
+          >
+            <aside class="notes" data-markdown>Lab practice: log simulated readings to a CSV, reload them with pandas, reject impossible values with raise, and rank a fuel table by heating value. Next lecture: T10, visualization and linear regression.</aside>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/notes.js"></script>
+
+    <!-- To include plugins, see: https://revealjs.com/plugins/ -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/markdown.js"></script>
+
+    <!-- <script src="index.js"></script> -->
+    <script>
+      Reveal.initialize({
+        /// The list of RevealJS plugins.
+        plugins: [ RevealMarkdown, RevealNotes ],
+        // The "normal" size of the presentation, aspect ratio will
+        // be preserved when the presentation is scaled to fit different
+        // resolutions. Can be specified using percentage units.
+        width: '100%',
+        height: '100%',
+        // Factor of the display size that should remain empty around
+        // the content
+        margin: 0.04,
+        // Bounds for smallest/largest possible scale to apply to content
+        minScale: 0.2,
+        maxScale: 2.0,
+        // Display presentation control arrows
+        controls: true,
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: true,
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+        // Display a presentation progress bar
+        progress: true,
+        // Display the page number of the current slide
+        // - true:    Show slide number
+        // - false:   Hide slide number
+        //
+        // Can optionally be set as a string that specifies the number formatting:
+        // - "h.v":   Horizontal . vertical slide number (default)
+        // - "h/v":   Horizontal / vertical slide number
+        // - "c":   Flattened slide number
+        // - "c/t":   Flattened slide number / total slides
+        //
+        // Alternatively, you can provide a function that returns the slide
+        // number for the current slide. The function should take in a slide
+        // object and return an array with one string [slideNumber] or
+        // three strings [n1,delimiter,n2]. See #formatSlideNumber().
+        slideNumber: 'c/t',
+        // Can be used to limit the contexts in which the slide number appears
+        // - "all":      Always show the slide number
+        // - "print":    Only when printing to PDF
+        // - "speaker":  Only in the speaker view
+        showSlideNumber: 'all',
+        // Use 1 based indexing for # links to match slide number (default is zero
+        // based)
+        hashOneBasedIndex: false,
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: false,
+        // Enable support for jump-to-slide navigation shortcuts
+        jumpToSlide: true,
+        // Push each slide change to the browser history.  Implies `hash: true`
+        history: false,
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+        // Optional function that blocks keyboard events when retuning false
+        //
+        // If you set this to 'focused', we will only capture keyboard events
+        // for embedded decks when they are in focus
+        keyboardCondition: null,
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+        // Enable the slide overview mode
+        overview: true,
+        // Vertical centering of slides
+        center: true,
+        // Enables touch navigation on devices with touch input
+        touch: true,
+        // Loop the presentation
+        loop: false,
+        // Change the presentation direction to be RTL
+        rtl: false,
+        // Changes the behavior of our navigation directions.
+        //
+        // "default"
+        // Left/right arrow keys step between horizontal slides, up/down
+        // arrow keys step between vertical slides. Space key steps through
+        // all slides (both horizontal and vertical).
+        //
+        // "linear"
+        // Removes the up/down arrows. Left/right arrows step through all
+        // slides (both horizontal and vertical).
+        //
+        // "grid"
+        // When this is enabled, stepping left/right from a vertical stack
+        // to an adjacent vertical stack will land you at the same vertical
+        // index.
+        //
+        // Consider a deck with six slides ordered in two vertical stacks:
+        // 1.1    2.1
+        // 1.2    2.2
+        // 1.3    2.3
+        //
+        // If you're on slide 1.3 and navigate right, you will normally move
+        // from 1.3 -> 2.1. If "grid" is used, the same navigation takes you
+        // from 1.3 -> 2.3.
+        navigationMode: 'default',
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+        // Turns fragments on and off globally
+        fragments: true,
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: true,
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+        // Flags if we should show a help overlay when the question-mark
+        // key is pressed
+        help: true,
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+        // Global override for autolaying embedded media (video/audio/iframe)
+        // - null:   Media will only autoplay if data-autoplay is present
+        // - true:   All media will autoplay, regardless of individual setting
+        // - false:  No media will autoplay, regardless of individual setting
+        autoPlayMedia: null,
+        // Global override for preloading lazy-loaded iframes
+        // - null:   Iframes with data-src AND data-preload will be loaded when within
+        //           the viewDistance, iframes with only data-src will be loaded when visible
+        // - true:   All iframes with data-src will be loaded when within the viewDistance
+        // - false:  All iframes with data-src will be loaded only when visible
+        preloadIframes: null,
+        // Can be used to globally disable auto-animation
+        autoAnimate: true,
+        // Optionally provide a custom element matcher that will be
+        // used to dictate which elements we can animate between.
+        autoAnimateMatcher: null,
+        // Default settings for our auto-animate transitions, can be
+        // overridden per-slide or per-element via data arguments
+        autoAnimateEasing: 'ease',
+        autoAnimateDuration: 1.0,
+        autoAnimateUnmatched: true,
+        // CSS properties that can be auto-animated. Position & scale
+        // is matched separately so there's no need to include styles
+        // like top/right/bottom/left, width/height or margin.
+        autoAnimateStyles: ['opacity', 'color', 'background-color', 'padding', 'font-size', 'line-height', 'letter-spacing', 'border-width', 'border-color', 'border-radius', 'outline', 'outline-offset'],
+        // Controls automatic progression to the next slide
+        // - 0:      Auto-sliding only happens if the data-autoslide HTML attribute
+        //           is present on the current slide or fragment
+        // - 1+:     All slides will progress automatically at the given interval
+        // - false:  No auto-sliding, even if data-autoslide is present
+        autoSlide: 0,
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+        // Use this method for navigation when auto-sliding (defaults to navigateNext)
+        autoSlideMethod: null,
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+        // Opens links in an iframe preview overlay
+        // Add `data-preview-link` and `data-preview-link="false"` to customize each link
+        // individually
+        previewLinks: false,
+        // Exposes the reveal.js API through window.postMessage
+        postMessage: true,
+        // Dispatches all reveal.js events to the parent window through postMessage
+        postMessageEvents: false,
+        // Focuses body when page changes visibility to ensure keyboard shortcuts work
+        focusBodyOnPageVisibilityChange: true,
+        // Transition style
+        transition: 'none', // none/fade/slide/convex/concave/zoom
+        // Transition speed
+        transitionSpeed: 'default', // default/fast/slow
+        // Transition style for full page slide backgrounds
+        backgroundTransition: 'none', // none/fade/slide/convex/concave/zoom
+        // The maximum number of pages a single slide can expand onto when printing
+        // to PDF, unlimited by default
+        pdfMaxPagesPerSlide: Number.POSITIVE_INFINITY,
+        // Prints each fragment on a separate slide
+        pdfSeparateFragments: true,
+        // Offset used to reduce the height of content within exported PDF pages.
+        // This exists to account for environment differences based on how you
+        // print to PDF. CLI printing options, like phantomjs and wkpdf, can end
+        // on precisely the total height of the document whereas in-browser
+        // printing has to end one pixel before.
+        pdfPageHeightOffset: -1,
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+        // The display mode that will be used to show slides
+        display: 'block',
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000
+      });
+      // Override SPACE to play / pause the video
+      Reveal.addKeyBinding(
+        {
+          keyCode: 32,
+          key: 'SPACE',
+          description: 'Play / pause video'
+        },
+        () => {
+          var currentVideos = Reveal.getCurrentSlide().slideBackgroundContentElement.getElementsByTagName("video");
+          if (currentVideos.length > 0) {
+            if (currentVideos[0].paused == true) currentVideos[0].play();
+            else currentVideos[0].pause();
+          } else {
+            Reveal.next();
+          }
+        }
+      );
+    </script>
+  
+<a id="theme-switch" href="#" title="Switch light / dark" style="position:fixed;top:10px;right:14px;z-index:50;
+ font:16px/1 sans-serif;padding:6px 9px;border-radius:6px;text-decoration:none;opacity:.55;
+ color:#1f2328;background:#fbfaf7;border:1px solid #1f232833">☾</a>
+<script>
+(function () {
+  var a = document.getElementById("theme-switch");
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    try { localStorage.setItem("explainer-theme", JSON.stringify(
+      {theme: "dark", day: new Date().toDateString()})); } catch (_) {}
+    location.href = "T9_Files_and_Exceptions_explainer-dark.html" + location.hash;
+  });
+})();
+</script>
+</body>
+</html>
