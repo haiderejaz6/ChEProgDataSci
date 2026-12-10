@@ -51,9 +51,9 @@ extend the archive step in `.github/workflows/deploy.yml`.
 
 `explainers/` holds animated versions of selected lectures, made with
 [Manim](https://www.manim.community/) and [manim-slides](https://github.com/jeertmans/manim-slides).
-Each idea gets a coloured picture of what happens to the string or number, then a short code
-chunk whose real output appears on the next click. The first is T8, linked as **Concept explainer**
-on its notebook card, next to the notebook. The page picks a light or dark deck by the viewer's
+Each idea gets a picture (the string, the file on disk, the lines that ran, the table), then a
+short code chunk whose real output appears on the next click. T8 and T9 have one, linked as
+**Concept explainer** on their notebook cards, next to the notebook. The page picks a light or dark deck by the viewer's
 clock. The exported decks and their video clips are committed, and `deploy.yml` copies them into
 the site. `manim/T8_Strings_Processing_manim.html` only redirects the first version's link. To edit or
 re-render, see `explainers/README.md`.
