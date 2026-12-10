@@ -3,8 +3,10 @@
 An animated way to present a lecture, alongside the notebook (which stays the main version).
 Each idea gets its own short sequence:
 
-1. a coloured picture of what happens to the string or number (character boxes, highlighted
-   matches, cut marks, the regex pattern laid over the text),
+1. a coloured picture of what is happening: in T8 the string (character boxes, highlighted
+   matches, cut marks, the regex pattern laid over the text); in T9 the file on disk with a read
+   cursor, the lines of a try/except that actually ran, the call stack unwinding, or the DataFrame
+   being selected and filtered,
 2. a short code chunk of one to three lines that appears at once,
 3. on the next click, the **real output**. Every chunk runs while the deck is rendered, so what you
    see is what Python printed.
@@ -15,10 +17,23 @@ notes and answers are the speaker notes.
 | Lecture | Source | Page |
 |---|---|---|
 | T8 String Processing | `t8_strings_explainer.py` | `T8_Strings_Processing_explainer.html` |
+| T9 Files and Exceptions | `t9_files_explainer.py` | `T9_Files_and_Exceptions_explainer.html` |
+
+Shared plumbing (frame, palette, code chunks, character boxes) is in `explainer_base.py`; each
+lecture's file subclasses `ExplainerBase`.
+
+### What T9 adds
+
+* **File cards.** T9 chunks run in a scratch folder. A chunk with a file card shows the file as it
+  is on disk before the chunk runs, and the card changes to the real contents after the click.
+* **Execution path.** For try/except/else/finally the whole statement stays on screen. The lines
+  that ran light up in order, red where an exception was raised, and lines that never ran are
+  dimmed. The path is recorded with `sys.settrace` while the deck renders, so it is the real one.
+* **Tracebacks** are drawn as the call stack unwinding, next to the real traceback text.
 
 ## Light and dark
 
-Each explainer is rendered twice. `T8_Strings_Processing_explainer.html` checks the viewer's clock
+Each explainer is rendered twice. `<lecture>_explainer.html` checks the viewer's clock
 and opens the light deck from 07:00 to 18:59, the dark one otherwise. The ☀/☾ button in the top
 right corner switches theme for the rest of that day. To force one, add `?theme=light` or
 `?theme=dark` to the URL.
@@ -37,8 +52,9 @@ The exported pages and their `*_assets/` folders of clips are committed, so the 
 need Manim. After editing the `.py` file:
 
 ```bash
-pip install manim manim-slides      # Linux also needs: libpango1.0-dev libcairo2-dev pkg-config
-python explainers/build.py          # renders both themes and exports them (about 8 minutes)
+pip install manim manim-slides pandas   # Linux also needs: libpango1.0-dev libcairo2-dev pkg-config
+python explainers/build.py t9           # one lecture, both themes (about 12 minutes for T9)
+python explainers/build.py              # every lecture
 ```
 
 `build.py` writes the two decks, adds the theme button and writes the page that picks one. Render

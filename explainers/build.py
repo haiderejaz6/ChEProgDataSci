@@ -1,12 +1,13 @@
 """Render a concept explainer in both themes and write the page that picks one.
 
-    python explainers/build.py            # T8, both themes (about 8 minutes)
-    python explainers/build.py --skip-render   # re-export from an earlier render
+    python explainers/build.py t9         # one lecture, both themes
+    python explainers/build.py            # every lecture in LECTURES
+    python explainers/build.py t9 --skip-render   # re-export from an earlier render
 
-Output, next to this file:
-    T8_Strings_Processing_explainer.html          picks dark or light by the viewer's clock
-    T8_Strings_Processing_explainer-dark.html     + ..._assets/ (video clips)
-    T8_Strings_Processing_explainer-light.html    + ..._assets/
+Output, next to this file, for each lecture (STEM below):
+    <STEM>.html          picks dark or light by the viewer's clock
+    <STEM>-dark.html     + <STEM>-dark_assets/ (video clips)
+    <STEM>-light.html    + <STEM>-light_assets/
 
 Light is used from 07:00 to 18:59 local time, dark otherwise. The ☀/☾ button
 in the corner of each deck switches theme for the rest of the day.
@@ -23,10 +24,13 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "t8_strings_explainer.py"
-SCENE = "T8StringsExplainer"
-STEM = "T8_Strings_Processing_explainer"
-TITLE = "T8 Strings: concept explainer"
+# key: (source file, scene class, output stem, page title)
+LECTURES = {
+    "t8": ("t8_strings_explainer.py", "T8StringsExplainer", "T8_Strings_Processing_explainer",
+           "T8 Strings: concept explainer"),
+    "t9": ("t9_files_explainer.py", "T9FilesExplainer", "T9_Files_and_Exceptions_explainer",
+           "T9 Files and Exceptions: concept explainer"),
+}
 LIGHT_FROM, LIGHT_UNTIL = 7, 19  # light theme for hours [7, 19)
 
 TOGGLE = """
@@ -85,15 +89,27 @@ def run(cmd, **kw):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("lectures", nargs="*", metavar="LECTURE",
+                    help=f"which explainers to build: {', '.join(LECTURES)} (default: all)")
     ap.add_argument("--skip-render", action="store_true")
     args = ap.parse_args()
+    unknown = set(args.lectures) - set(LECTURES)
+    if unknown:
+        ap.error(f"unknown lecture(s): {', '.join(sorted(unknown))}")
+    for key in args.lectures or list(LECTURES):
+        build(key, args.skip_render)
+
+
+def build(key, skip_render):
+    source, scene, stem, title = LECTURES[key]
+    SOURCE, SCENE, STEM, TITLE = HERE / source, scene, stem, title
     bindir = Path(sys.executable).parent
     manim_slides = shutil.which("manim-slides", path=str(bindir)) or "manim-slides"
 
     for theme in ("dark", "light"):
-        work = HERE / "_render" / theme
+        work = HERE / "_render" / key / theme
         work.mkdir(parents=True, exist_ok=True)
-        if not args.skip_render:
+        if not skip_render:
             env = dict(os.environ, EXPLAINER_THEME=theme)
             run([manim_slides, "render", str(SOURCE), SCENE], cwd=work, env=env)
         out_html = HERE / f"{STEM}-{theme}.html"
