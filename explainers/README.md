@@ -18,6 +18,7 @@ notes and answers are the speaker notes.
 |---|---|---|
 | T8 String Processing | `t8_strings_explainer.py` | `T8_Strings_Processing_explainer.html` |
 | T9 Files and Exceptions | `t9_files_explainer.py` | `T9_Files_and_Exceptions_explainer.html` |
+| T10 Data Visualization and Linear Regression | `t10_regression_explainer.py` | `T10_Linear_Regression_explainer.html` |
 
 Shared plumbing (frame, palette, code chunks, character boxes) is in `explainer_base.py`; each
 lecture's file subclasses `ExplainerBase`.
@@ -30,6 +31,17 @@ lecture's file subclasses `ExplainerBase`.
   that ran light up in order, red where an exception was raised, and lines that never ran are
   dimmed. The path is recorded with `sys.settrace` while the deck renders, so it is the real one.
 * **Tracebacks** are drawn as the call stack unwinding, next to the real traceback text.
+
+### What T10 adds
+
+* **Live plot canvas.** Matplotlib runs with the Agg backend. Plot chunks print nothing, so their
+  output is the plot itself, redrawn natively in Manim from the real figure state after the chunk
+  runs (axes limits, labels, title, lines, markers, scatter points, legend). Consecutive chunks
+  build one figure step by step.
+* **Regression pictures.** Anatomy of a figure, a window sliding along a time series, the slope and
+  intercept of a line, squared residuals shrinking as the line approaches the least-squares fit,
+  residual sticks dropping into a residual plot, R squared as a bar, and the 1D versus 2D shape
+  question behind scikit-learn. All numbers come from the same seeded data as the notebook.
 
 ## Light and dark
 
