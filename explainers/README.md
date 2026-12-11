@@ -18,6 +18,7 @@ notes and answers are the speaker notes.
 |---|---|---|
 | T8 String Processing | `t8_strings_explainer.py` | `T8_Strings_Processing_explainer.html` |
 | T9 Files and Exceptions | `t9_files_explainer.py` | `T9_Files_and_Exceptions_explainer.html` |
+| T15 Machine Learning | `t15_ml_explainer.py` | `T15_Machine_Learning_explainer.html` |
 
 Shared plumbing (frame, palette, code chunks, character boxes) is in `explainer_base.py`; each
 lecture's file subclasses `ExplainerBase`.
@@ -30,6 +31,17 @@ lecture's file subclasses `ExplainerBase`.
   that ran light up in order, red where an exception was raised, and lines that never ran are
   dimmed. The path is recorded with `sys.settrace` while the deck renders, so it is the real one.
 * **Tracebacks** are drawn as the call stack unwinding, next to the real traceback text.
+
+### What T15 adds
+
+* **Data geometry.** Pictures are drawn in Manim from the real data the chunks compute: the
+  first-order response, the pump scatter with the new pumps dropping in, a k-NN number line with
+  distance bars and votes, digits as 8x8 pixel grids that flatten to 64 features, the train/test
+  split of 40 plants, a grid of predicted digits with the misses outlined, a confusion matrix with
+  precision and recall bars, k-fold strips with score bars, a model comparison with error bars, and
+  the 1000-dot accuracy trap.
+* **Workflow strip.** create, fit, predict, score lights up the current step in section 2.
+* **Side-by-side layout.** Plot-like visuals sit on the right, code and output on the left.
 
 ## Light and dark
 
@@ -54,6 +66,7 @@ need Manim. After editing the `.py` file:
 ```bash
 pip install manim manim-slides pandas   # Linux also needs: libpango1.0-dev libcairo2-dev pkg-config
 python explainers/build.py t9           # one lecture, both themes (about 12 minutes for T9)
+python explainers/build.py t15          # T15 also needs scikit-learn
 python explainers/build.py              # every lecture
 ```
 
