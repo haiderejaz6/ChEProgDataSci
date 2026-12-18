@@ -1,0 +1,1110 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>T15 Machine Learning: concept explainer</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/theme/black.css">
+
+    <!-- Theme used for syntax highlighting of code -->
+    <!-- <link rel="stylesheet" href="lib/css/zenburn.css"> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/highlight/zenburn.css">
+    <!-- <link rel="stylesheet" href="index.css"> -->
+  <style>html,body,.reveal{background:#14171f !important}</style></head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/f45dc14f088a4df8.mp4"
+          data-background-video-muted
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/38930d359c4de642.mp4"
+          >
+            <aside class="notes" data-markdown>Learning objective: explain what it means for a model to learn from data, train and test a classifier and a regressor with scikit-learn's fit/predict pattern, evaluate them honestly with test sets, confusion matrices, and cross-validation, and question a model's accuracy before trusting it with a safety decision. Teaches KA-01. Spans two class meetings; see the class break partway through.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/540196c640bac8a8.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/19310086c55d20dd.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/7a4d1ec48f1a6d3a.mp4"
+          >
+            <aside class="notes" data-markdown>A model maps inputs to an output. Physics sometimes gives that map as an equation; machine learning estimates it from examples when no equation is available.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/cb3ef6ad912e92b8.mp4"
+          >
+            <aside class="notes" data-markdown>The first-order response is a system whose map from input to output is known exactly. Machine learning is for the many maps no one has written down, such as product quality from dozens of sensor readings. Stress that machine learning complements physics; it does not replace it.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/777c5cdb310f1e65.mp4"
+          >
+            <aside class="notes" data-markdown>Make 100 time points from 0 to 25 minutes after a step change. tau, the time constant, is 5 minutes.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/93f2ee92fab69ef2.mp4"
+          >
+            <aside class="notes" data-markdown>Make 100 time points from 0 to 25 minutes after a step change. tau, the time constant, is 5 minutes.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/04d9bcca75fde88a.mp4"
+          >
+            <aside class="notes" data-markdown>The first-order response: after a step change, the output covers 1 - exp(-t/tau) of the way to its new value. It starts at 0 and settles near 1. The dashed lines mark one and three time constants.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/161e469b1007b50c.mp4"
+          >
+            <aside class="notes" data-markdown>The first-order response: after a step change, the output covers 1 - exp(-t/tau) of the way to its new value. It starts at 0 and settles near 1. The dashed lines mark one and three time constants.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/b26d35df1574ea10.mp4"
+          >
+            <aside class="notes" data-markdown>Supervised learning learns from labeled examples, inputs paired with known outputs: classification predicts a category (faulty or healthy, which digit), regression predicts a number (a cost, a yield). Unsupervised learning finds structure without labels, for example k-means clustering grouping operating data into regimes.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/a71eb27265118415.mp4"
+          >
+            <aside class="notes" data-markdown>Sneak peek, T-10.01.03 First and Second Order Response (KA-10).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/d86165070b8bda72.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/797516bd9c38d6f3.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 0.632 and 0.95. One time constant gives 63.2 percent of the response; three give 95 percent, the usual engineering rule for when a first-order system has effectively settled.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/65524b14b22261a2.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/529a3b7269a522a6.mp4"
+          >
+            <aside class="notes" data-markdown>Every scikit-learn model follows the same steps: create an estimator, fit it on labeled data, then predict for new inputs. score reports how well it does. scikit-learn wraps each algorithm in an estimator object with the same interface, so switching from k-nearest neighbors to a decision tree changes one line.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/e4cf9ec4ac0a6492.mp4"
+          >
+            <aside class="notes" data-markdown>Pump data: [vibration mm/s, bearing temperature C] -> condition. X is 2D (samples by features, as in T10) and y holds one label per sample. The pump numbers are invented for illustration.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/795e62df94af4d6b.mp4"
+          >
+            <aside class="notes" data-markdown>Pump data: [vibration mm/s, bearing temperature C] -> condition. X is 2D (samples by features, as in T10) and y holds one label per sample. The pump numbers are invented for illustration.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/4b4384a2de7a5c1a.mp4"
+          >
+            <aside class="notes" data-markdown>Step 1, create: an estimator object with its settings (here k = 3). Nothing has been learned yet.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/f7878aac8167d34c.mp4"
+          >
+            <aside class="notes" data-markdown>Step 1, create: an estimator object with its settings (here k = 3). Nothing has been learned yet.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/4eba180469cb49f9.mp4"
+          >
+            <aside class="notes" data-markdown>Step 2, fit: learn from examples whose answers are known, so it needs X and y. For k-nearest neighbors, fit mostly just stores the examples (n_samples_fit_ is how many it holds).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/51b2ee74c1fd5b39.mp4"
+          >
+            <aside class="notes" data-markdown>Step 2, fit: learn from examples whose answers are known, so it needs X and y. For k-nearest neighbors, fit mostly just stores the examples (n_samples_fit_ is how many it holds).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/2e7681f0cedeaf28.mp4"
+          >
+            <aside class="notes" data-markdown>Step 3, predict: apply what was learned to new inputs, so it needs only X. Each new pump takes the majority label of its 3 nearest training pumps (the dashed lines).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/5fb297c734d8a355.mp4"
+          >
+            <aside class="notes" data-markdown>Step 3, predict: apply what was learned to new inputs, so it needs only X. Each new pump takes the majority label of its 3 nearest training pumps (the dashed lines).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/e3ef75ea303f8097.mp4"
+          >
+            <aside class="notes" data-markdown>Step 4, score: accuracy, the fraction predicted correctly. Scoring on the same data used for fitting, as here, is optimistic; Section 5 fixes that.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/543b737c09f9ae1d.mp4"
+          >
+            <aside class="notes" data-markdown>Step 4, score: accuracy, the fraction predicted correctly. Scoring on the same data used for fitting, as here, is optimistic; Section 5 fixes that.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/cebcc745b7e7bb03.mp4"
+          >
+            <aside class="notes" data-markdown>In one sentence each: what does <span font_family="DejaVu Sans Mono" foreground="#5ab0ff">fit</span> do, and what does <span font_family="DejaVu Sans Mono" foreground="#5ab0ff">predict</span> do? Which one needs the labels y?</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/05e0aba777f5ed53.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: fit learns from examples whose answers are known, so it needs X and y; predict applies what was learned to new inputs, so it needs only X. For k-nearest neighbors, fit mostly just stores the examples, which leads into the next section.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/e259e75a911b631f.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/9a9f181391dd0209.mp4"
+          >
+            <aside class="notes" data-markdown>k-NN classifies a new sample by finding the k training samples closest to it and taking a majority vote of their labels. k is a hyperparameter: you choose it, the model does not learn it.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/e220677f3cec3d97.mp4"
+          >
+            <aside class="notes" data-markdown>Training temperatures are 340, 345, 350 (normal) and 358, 362, 365 (high), in K.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/c61b7b63c92c2f03.mp4"
+          >
+            <aside class="notes" data-markdown>Training temperatures are 340, 345, 350 (normal) and 358, 362, 365 (high), in K.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/19d6b0adb6549a1e.mp4"
+          >
+            <aside class="notes" data-markdown>k-NN is lazy learning: it stores the training data and does all the work at prediction time, measuring the distance (Euclidean by default) from the new point to every stored point. A small k follows the training data closely and is sensitive to noise; a large k smooths the boundary but can blur real distinctions. An odd k avoids ties in two-class problems. Features on very different scales should be standardized first. Parameters learned from data (like a regression slope) are different from hyperparameters set beforehand (like k); tuning k comes in Section 9.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/1001f95d27e3c8d8.mp4"
+          >
+            <aside class="notes" data-markdown>k-NN is lazy learning: it stores the training data and does all the work at prediction time, measuring the distance (Euclidean by default) from the new point to every stored point. A small k follows the training data closely and is sensitive to noise; a large k smooths the boundary but can blur real distinctions. An odd k avoids ties in two-class problems. Features on very different scales should be standardized first. Parameters learned from data (like a regression slope) are different from hyperparameters set beforehand (like k); tuning k comes in Section 9.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/3167ebf86b19f41b.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/bf77611dbfc720be.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: high. The distances from 355 are 5 (350), 3 (358), 7 (362), 10 (345), 10 (365), 15 (340); the three nearest are 358, 350, and 362, which vote high, normal, high. The printed indices [3, 2, 4] identify those same three neighbors.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/1d8c367fdaeaec25.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/54340cc05edd902a.mp4"
+          >
+            <aside class="notes" data-markdown>scikit-learn bundles small datasets for practice. The digits dataset holds 1797 images of handwritten 0-9, each 8 by 8 pixels, flattened into 64 numbers per sample.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/8a491032d722f3e7.mp4"
+          >
+            <aside class="notes" data-markdown>This is a classic benchmark for classification (it comes from the UCI machine learning repository, originally postal code recognition). Each image is 8 x 8 pixels with intensities 0 to 16. digits.target holds the true labels. Real engineering datasets rarely arrive this clean: most of the effort in a data science study goes into collecting, cleaning, and preparing data before any model is trained.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/f85d7e6352a809da.mp4"
+          >
+            <aside class="notes" data-markdown>This is a classic benchmark for classification (it comes from the UCI machine learning repository, originally postal code recognition). Each image is 8 x 8 pixels with intensities 0 to 16. digits.target holds the true labels. Real engineering datasets rarely arrive this clean: most of the effort in a data science study goes into collecting, cleaning, and preparing data before any model is trained.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/333fe7be8dddc2ec.mp4"
+          >
+            <aside class="notes" data-markdown>Models in scikit-learn need one row of numbers per sample, so digits.data holds each image flattened to 64 features, while digits.images keeps the 2D form for plotting; the flattening is the reshape from T7.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/ddafc10d136a0d64.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/1e18a31aebe9b46c.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/33ec0d26cf33e110.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/ded0f3b54794f891.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: (1797, 64) (1797, 8, 8) (1797,). 1797 samples throughout; 64 = 8 x 8 features per flattened image; one label per sample.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/d00b163c583615f3.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/04f9c3bda4f1ac98.mp4"
+          >
+            <aside class="notes" data-markdown>Scoring a model on its own training data rewards memorization; a held-out test set estimates how it will do on new cases. The split shuffles first, so a random_state makes results reproducible, as a seed did in T4.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/ab4a6b0b5e534ff9.mp4"
+          >
+            <aside class="notes" data-markdown>40 synthetic plants with capacities between 10 and 500 kt per year.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/3559ddd1a9a72526.mp4"
+          >
+            <aside class="notes" data-markdown>40 synthetic plants with capacities between 10 and 500 kt per year.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/f195405a2bc48b12.mp4"
+          >
+            <aside class="notes" data-markdown>Cost follows the six-tenths rule, cost proportional to capacity to the power 0.6, with scatter (a lognormal factor). The cost is in millions of dollars.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/7fc02d2a7efbda1e.mp4"
+          >
+            <aside class="notes" data-markdown>Cost follows the six-tenths rule, cost proportional to capacity to the power 0.6, with scatter (a lognormal factor). The cost is in millions of dollars.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/cc616c905720eeb4.mp4"
+          >
+            <aside class="notes" data-markdown>Taking logs turns the power law into a straight line whose slope is the exponent. X is 2D (samples by features); y is 1D.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/5286e9fb5015d0ea.mp4"
+          >
+            <aside class="notes" data-markdown>Taking logs turns the power law into a straight line whose slope is the exponent. X is 2D (samples by features); y is 1D.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/438d37d44e8bd5cb.mp4"
+          >
+            <aside class="notes" data-markdown>The default when test_size is not given is also 0.25. The split shuffles first, so random_state makes it reproducible.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/605bbba2646f4cd4.mp4"
+          >
+            <aside class="notes" data-markdown>The default when test_size is not given is also 0.25. The split shuffles first, so random_state makes it reproducible.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/8bcf2c93a279b306.mp4"
+          >
+            <aside class="notes" data-markdown>The same fit/predict/score calls work for regression and classification alike. In log-log coordinates the fitted line has slope about 0.6, the six-tenths rule recovered from the data.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/c5a76dec0a528bfa.mp4"
+          >
+            <aside class="notes" data-markdown>The same fit/predict/score calls work for regression and classification alike. In log-log coordinates the fitted line has slope about 0.6, the six-tenths rule recovered from the data.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/88198fe4ec4822cf.mp4"
+          >
+            <aside class="notes" data-markdown>R^2 on the held-out test plants only: the short orange segments are the misses of the line on plants the model never saw.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/c65402a5c6c984a3.mp4"
+          >
+            <aside class="notes" data-markdown>R^2 on the held-out test plants only: the short orange segments are the misses of the line on plants the model never saw.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/e9a21254a25213e3.mp4"
+          >
+            <aside class="notes" data-markdown>Sneak peek, T-11.04.01 Capital Cost Estimation (KA-11).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/cbed7363ebdd38e5.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/f8b3c1beb12505e4.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 30 and 10. test_size=0.25 holds back a quarter. The default, when test_size is not given, is also 0.25.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/d77663bfd36c7aee.mp4"
+          >
+            <aside class="notes" data-markdown>Class break. Covered so far: what machine learning is, the fit/predict workflow, k-NN, the digits dataset, train and test sets.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/43997516afe3f63c.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/9ae8fc3e346a34cd.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/ca39984d5167c867.mp4"
+          >
+            <aside class="notes" data-markdown>Split the digits, fit k-NN on the training images, predict the test images, and compare predictions with the true labels. The full workflow in six lines: split, create, fit, predict, compare, score.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/d0f2abcb7a0ed939.mp4"
+          >
+            <aside class="notes" data-markdown>The default split holds back 25 percent, 450 test images here.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/dd3497f8ec6541a2.mp4"
+          >
+            <aside class="notes" data-markdown>The default split holds back 25 percent, 450 test images here.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/e7b36e4b3f0b7410.mp4"
+          >
+            <aside class="notes" data-markdown>Create with the default k = 5, then fit on the training images only.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/0777ecc353e9dfd1.mp4"
+          >
+            <aside class="notes" data-markdown>Create with the default k = 5, then fit on the training images only.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/8025419bceb86d0f.mp4"
+          >
+            <aside class="notes" data-markdown>The first 20 test images, drawn from the real pixel data. Prediction above the slash, truth below. One of the twenty is wrong: a handwritten 3 read as a 5.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/e833a2ebd1631628.mp4"
+          >
+            <aside class="notes" data-markdown>The first 20 test images, drawn from the real pixel data. Prediction above the slash, truth below. One of the twenty is wrong: a handwritten 3 read as a 5.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/baa6db841426db3b.mp4"
+          >
+            <aside class="notes" data-markdown>The list comprehension from T5 picks out the (predicted, expected) pairs that disagree, which is the first thing to look at: are the errors random, or does the model confuse particular pairs such as 3 and 8? k-NN does remarkably well on this dataset with no tuning. Accuracy is a good summary only when the classes are roughly balanced, as the ten digits are here.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/c7556021656b7b58.mp4"
+          >
+            <aside class="notes" data-markdown>The list comprehension from T5 picks out the (predicted, expected) pairs that disagree, which is the first thing to look at: are the errors random, or does the model confuse particular pairs such as 3 and 8? k-NN does remarkably well on this dataset with no tuning. Accuracy is a good summary only when the classes are roughly balanced, as the ten digits are here.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/b8a03a4764ed8c41.mp4"
+          >
+            <aside class="notes" data-markdown>The model scores about 98 percent. What accuracy would a useless model get by always
+guessing the same digit (the baseline)? Why does that comparison matter?</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/e1c57ec323741e42.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: about 10 percent, since the ten digits appear roughly equally often. An accuracy is only impressive compared with a baseline; Section 10 shows a case where the trivial baseline is 98 percent.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/b55fd37efd1cc518.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/430a0ecaf65d8117.mp4"
+          >
+            <aside class="notes" data-markdown>A confusion matrix counts each (true, predicted) pair. For a yes/no question, precision asks how many alarms were real; recall asks how many real cases were caught. The toy scenario labels a release hazardous (1) when the release rate is high relative to the wind that dilutes it.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/cd21417f72615481.mp4"
+          >
+            <aside class="notes" data-markdown>300 synthetic release scenarios: a release rate and a wind speed for each.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/a91e86724bd96c09.mp4"
+          >
+            <aside class="notes" data-markdown>300 synthetic release scenarios: a release rate and a wind speed for each.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/e55b5d92469c8482.mp4"
+          >
+            <aside class="notes" data-markdown>A scenario is hazardous (1) when rate / wind, plus some noise, exceeds 1.5. The dashed line is the noiseless boundary. Real consequence models are far richer, but the evaluation question is the same.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/6e2f85c6304822b2.mp4"
+          >
+            <aside class="notes" data-markdown>A scenario is hazardous (1) when rate / wind, plus some noise, exceeds 1.5. The dashed line is the noiseless boundary. Real consequence models are far richer, but the evaluation question is the same.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/f7ddd201873f4aca.mp4"
+          >
+            <aside class="notes" data-markdown>A fresh train/test split of the 300 scenarios: 225 train, 75 test. Faded points are training scenarios; the bright ones are held out.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/71645388390d8f4f.mp4"
+          >
+            <aside class="notes" data-markdown>A fresh train/test split of the 300 scenarios: 225 train, 75 test. Faded points are training scenarios; the bright ones are held out.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/8dff068341c37851.mp4"
+          >
+            <aside class="notes" data-markdown>The 75 test scenarios, shaped by the truth (triangle = hazardous) and coloured by what the model predicted (red = hazard predicted).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/8257cca0a8bf959f.mp4"
+          >
+            <aside class="notes" data-markdown>The 75 test scenarios, shaped by the truth (triangle = hazardous) and coloured by what the model predicted (red = hazard predicted).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/794571f31433e948.mp4"
+          >
+            <aside class="notes" data-markdown>Rows are the true class and columns the predicted class, so the diagonal holds correct predictions and everything else is a mistake. The off-diagonal cells are false positives (a false alarm) and false negatives (a missed case). For digits it would be 10 x 10 and show exactly which digits get confused.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/d8f1fa1b4808feb8.mp4"
+          >
+            <aside class="notes" data-markdown>Rows are the true class and columns the predicted class, so the diagonal holds correct predictions and everything else is a mistake. The off-diagonal cells are false positives (a false alarm) and false negatives (a missed case). For digits it would be 10 x 10 and show exactly which digits get confused.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/345115ad607b8df4.mp4"
+          >
+            <aside class="notes" data-markdown>Sneak peek, T-13.02.01 Consequence Modelling (KA-13).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/66a5ddd87f2dc5f9.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/13bae97e95827a54.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: a missed hazard (false negative) is worse: people are exposed with no warning, while a false alarm costs an unnecessary response. So recall matters most here, even at some cost in precision. Counterpoint: too many false alarms train operators to ignore them. The run gives precision 0.79 and recall 0.90: 2 of 21 true hazards were missed, and 5 of 24 alarms were false.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/d441f4132cba2979.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/22d52083297dff2a.mp4"
+          >
+            <aside class="notes" data-markdown>One train/test split can be lucky or unlucky. K-fold cross-validation splits the data into k folds and tests on each fold in turn, training on the rest, giving k scores. With 10 folds, every sample is used for testing exactly once and for training nine times, and the model is refit from scratch for each fold.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/a06563d74cc37125.mp4"
+          >
+            <aside class="notes" data-markdown>shuffle=True with a random_state avoids folds that happen to follow some ordering in the file, a real risk with process data logged in time order. Each strip is one round: the orange block is the test fold, the blue ones train the model.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/3642858835941cb1.mp4"
+          >
+            <aside class="notes" data-markdown>shuffle=True with a random_state avoids folds that happen to follow some ordering in the file, a real risk with process data logged in time order. Each strip is one round: the orange block is the test fold, the blue ones train the model.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/e440cfa6025cecbf.mp4"
+          >
+            <aside class="notes" data-markdown>The model is refit from scratch for each fold; each dot is the accuracy on that fold's test images.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/84a8e43b4302a8fa.mp4"
+          >
+            <aside class="notes" data-markdown>The model is refit from scratch for each fold; each dot is the accuracy on that fold's test images.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/2cc65e4985168c02.mp4"
+          >
+            <aside class="notes" data-markdown>The mean of the scores is a more reliable estimate of performance than one split; the standard deviation shows how much that estimate depends on which samples land in the test set. The cost is k times the training work.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/700637bc688c6806.mp4"
+          >
+            <aside class="notes" data-markdown>The mean of the scores is a more reliable estimate of performance than one split; the standard deviation shows how much that estimate depends on which samples land in the test set. The cost is k times the training work.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/994aa3e4f8d2bcc1.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/6bd3b19327da520f.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 5, one per fold (cv=5 means 5 folds); the mean is again around 96 to 99 percent. Without shuffle, the folds follow file order, so the scores may vary more.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/09c100e5cedb899c.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/809646c9b54e2199.mp4"
+          >
+            <aside class="notes" data-markdown>Cross-validation gives a fair way to compare different estimators and to choose a hyperparameter such as k: try each option and keep the best mean score.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/50f6c5114edf32b9.mp4"
+          >
+            <aside class="notes" data-markdown>Because every estimator shares the same interface, switching algorithm changes one line. There is no universally best algorithm; the best one depends on the data.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/822ff459a6743a8c.mp4"
+          >
+            <aside class="notes" data-markdown>Because every estimator shares the same interface, switching algorithm changes one line. There is no universally best algorithm; the best one depends on the data.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/5430a43dfa8bebd5.mp4"
+          >
+            <aside class="notes" data-markdown>A dictionary of models (T6) and one loop compare them fairly on identical folds.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/df1e3d70c0d4f64e.mp4"
+          >
+            <aside class="notes" data-markdown>A dictionary of models (T6) and one loop compare them fairly on identical folds.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/70bb0069de2b6e09.mp4"
+          >
+            <aside class="notes" data-markdown>Bars are the mean cross-validated accuracy; the whiskers are plus and minus one standard deviation. Accuracy is not the only criterion: interpretability (a decision tree can be read), training and prediction time, and behavior outside the training range all matter for an engineering deployment.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/edcc4423dfe15e4a.mp4"
+          >
+            <aside class="notes" data-markdown>Bars are the mean cross-validated accuracy; the whiskers are plus and minus one standard deviation. Accuracy is not the only criterion: interpretability (a decision tree can be read), training and prediction time, and behavior outside the training range all matter for an engineering deployment.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/61db60dee0f74f30.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/220e2e49f9c05822.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: choosing k by test score leaks the test set into the design, so the test score is no longer an honest estimate of performance on new data; the model has been tuned to that particular test set. Tune with cross-validation on training data, then use the test set once, at the end.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/b2e52394b494bb8f.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/3f361fa76ef6acac.mp4"
+          >
+            <aside class="notes" data-markdown>Accuracy can hide failure. If real failures are rare, a model that never predicts one scores highly and is useless. Engineers stay accountable for decisions made with a model.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/e707d770a77f064f.mp4"
+          >
+            <aside class="notes" data-markdown>1000 components, 20 of which fail: 2 percent. Each dot is one component.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/6cda5f727960f184.mp4"
+          >
+            <aside class="notes" data-markdown>1000 components, 20 of which fail: 2 percent. Each dot is one component.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/168bb9e413ef83aa.mp4"
+          >
+            <aside class="notes" data-markdown>The lazy model predicts 'no failure' for every component: every dot gets a green ring, including the 20 red ones it should have flagged.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/0f3c698fefeb2734.mp4"
+          >
+            <aside class="notes" data-markdown>The lazy model predicts 'no failure' for every component: every dot gets a green ring, including the 20 red ones it should have flagged.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/1c69f707b55b79cd.mp4"
+          >
+            <aside class="notes" data-markdown>With 2 percent failures, predicting no failure every time is right 98 percent of the time and catches none of the failures: accuracy 98 percent, recall 0. Rare events are exactly the ones that matter in safety, reliability, and quality, so class imbalance is the normal case in process engineering, not an edge case.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/eb0f365e3276b0be.mp4"
+          >
+            <aside class="notes" data-markdown>With 2 percent failures, predicting no failure every time is right 98 percent of the time and catches none of the failures: accuracy 98 percent, recall 0. Rare events are exactly the ones that matter in safety, reliability, and quality, so class imbalance is the normal case in process engineering, not an edge case.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/20ebb9a657979516.mp4"
+          >
+            <aside class="notes" data-markdown>Sneak peek, T-14.01.02 Ethical Decision Making (KA-14). Professional codes of conduct put the safety, health, and welfare of the public first, and do not transfer that duty to software.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/afd5912fbd1813b7.mp4"
+          >
+            <aside class="notes" data-markdown>A vendor offers a model, 98 percent accurate, that decides when a pressure vessel
+can skip its manual inspection. What would you ask before agreeing,
+and who is accountable if it misses a failure?</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/3779ad8de2bc16bb.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: good questions: accuracy on what data, and what is the recall on real failures; was it trained on vessels, service conditions, and failure modes like ours; how does it behave outside that range; can its decisions be explained and audited; what human check remains. On accountability: the engineers and the organization that choose to rely on it remain responsible; the model cannot be. Push pairs past 'test it more' toward what evidence would actually be convincing.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T15_Machine_Learning_explainer-dark_assets/f3b64ccc207c6949.mp4"
+          >
+            <aside class="notes" data-markdown>Lab practice: train and cross-validate a classifier on a small plant dataset, report its confusion matrix and recall, and write a short paragraph on whether it is fit for use. Next: mini project workshop.</aside>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/notes.js"></script>
+
+    <!-- To include plugins, see: https://revealjs.com/plugins/ -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/markdown.js"></script>
+
+    <!-- <script src="index.js"></script> -->
+    <script>
+      Reveal.initialize({
+        /// The list of RevealJS plugins.
+        plugins: [ RevealMarkdown, RevealNotes ],
+        // The "normal" size of the presentation, aspect ratio will
+        // be preserved when the presentation is scaled to fit different
+        // resolutions. Can be specified using percentage units.
+        width: '100%',
+        height: '100%',
+        // Factor of the display size that should remain empty around
+        // the content
+        margin: 0.04,
+        // Bounds for smallest/largest possible scale to apply to content
+        minScale: 0.2,
+        maxScale: 2.0,
+        // Display presentation control arrows
+        controls: true,
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: true,
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+        // Display a presentation progress bar
+        progress: true,
+        // Display the page number of the current slide
+        // - true:    Show slide number
+        // - false:   Hide slide number
+        //
+        // Can optionally be set as a string that specifies the number formatting:
+        // - "h.v":   Horizontal . vertical slide number (default)
+        // - "h/v":   Horizontal / vertical slide number
+        // - "c":   Flattened slide number
+        // - "c/t":   Flattened slide number / total slides
+        //
+        // Alternatively, you can provide a function that returns the slide
+        // number for the current slide. The function should take in a slide
+        // object and return an array with one string [slideNumber] or
+        // three strings [n1,delimiter,n2]. See #formatSlideNumber().
+        slideNumber: 'c/t',
+        // Can be used to limit the contexts in which the slide number appears
+        // - "all":      Always show the slide number
+        // - "print":    Only when printing to PDF
+        // - "speaker":  Only in the speaker view
+        showSlideNumber: 'all',
+        // Use 1 based indexing for # links to match slide number (default is zero
+        // based)
+        hashOneBasedIndex: false,
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: false,
+        // Enable support for jump-to-slide navigation shortcuts
+        jumpToSlide: true,
+        // Push each slide change to the browser history.  Implies `hash: true`
+        history: false,
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+        // Optional function that blocks keyboard events when retuning false
+        //
+        // If you set this to 'focused', we will only capture keyboard events
+        // for embedded decks when they are in focus
+        keyboardCondition: null,
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+        // Enable the slide overview mode
+        overview: true,
+        // Vertical centering of slides
+        center: true,
+        // Enables touch navigation on devices with touch input
+        touch: true,
+        // Loop the presentation
+        loop: false,
+        // Change the presentation direction to be RTL
+        rtl: false,
+        // Changes the behavior of our navigation directions.
+        //
+        // "default"
+        // Left/right arrow keys step between horizontal slides, up/down
+        // arrow keys step between vertical slides. Space key steps through
+        // all slides (both horizontal and vertical).
+        //
+        // "linear"
+        // Removes the up/down arrows. Left/right arrows step through all
+        // slides (both horizontal and vertical).
+        //
+        // "grid"
+        // When this is enabled, stepping left/right from a vertical stack
+        // to an adjacent vertical stack will land you at the same vertical
+        // index.
+        //
+        // Consider a deck with six slides ordered in two vertical stacks:
+        // 1.1    2.1
+        // 1.2    2.2
+        // 1.3    2.3
+        //
+        // If you're on slide 1.3 and navigate right, you will normally move
+        // from 1.3 -> 2.1. If "grid" is used, the same navigation takes you
+        // from 1.3 -> 2.3.
+        navigationMode: 'default',
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+        // Turns fragments on and off globally
+        fragments: true,
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: true,
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+        // Flags if we should show a help overlay when the question-mark
+        // key is pressed
+        help: true,
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+        // Global override for autolaying embedded media (video/audio/iframe)
+        // - null:   Media will only autoplay if data-autoplay is present
+        // - true:   All media will autoplay, regardless of individual setting
+        // - false:  No media will autoplay, regardless of individual setting
+        autoPlayMedia: null,
+        // Global override for preloading lazy-loaded iframes
+        // - null:   Iframes with data-src AND data-preload will be loaded when within
+        //           the viewDistance, iframes with only data-src will be loaded when visible
+        // - true:   All iframes with data-src will be loaded when within the viewDistance
+        // - false:  All iframes with data-src will be loaded only when visible
+        preloadIframes: null,
+        // Can be used to globally disable auto-animation
+        autoAnimate: true,
+        // Optionally provide a custom element matcher that will be
+        // used to dictate which elements we can animate between.
+        autoAnimateMatcher: null,
+        // Default settings for our auto-animate transitions, can be
+        // overridden per-slide or per-element via data arguments
+        autoAnimateEasing: 'ease',
+        autoAnimateDuration: 1.0,
+        autoAnimateUnmatched: true,
+        // CSS properties that can be auto-animated. Position & scale
+        // is matched separately so there's no need to include styles
+        // like top/right/bottom/left, width/height or margin.
+        autoAnimateStyles: ['opacity', 'color', 'background-color', 'padding', 'font-size', 'line-height', 'letter-spacing', 'border-width', 'border-color', 'border-radius', 'outline', 'outline-offset'],
+        // Controls automatic progression to the next slide
+        // - 0:      Auto-sliding only happens if the data-autoslide HTML attribute
+        //           is present on the current slide or fragment
+        // - 1+:     All slides will progress automatically at the given interval
+        // - false:  No auto-sliding, even if data-autoslide is present
+        autoSlide: 0,
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+        // Use this method for navigation when auto-sliding (defaults to navigateNext)
+        autoSlideMethod: null,
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+        // Opens links in an iframe preview overlay
+        // Add `data-preview-link` and `data-preview-link="false"` to customize each link
+        // individually
+        previewLinks: false,
+        // Exposes the reveal.js API through window.postMessage
+        postMessage: true,
+        // Dispatches all reveal.js events to the parent window through postMessage
+        postMessageEvents: false,
+        // Focuses body when page changes visibility to ensure keyboard shortcuts work
+        focusBodyOnPageVisibilityChange: true,
+        // Transition style
+        transition: 'none', // none/fade/slide/convex/concave/zoom
+        // Transition speed
+        transitionSpeed: 'default', // default/fast/slow
+        // Transition style for full page slide backgrounds
+        backgroundTransition: 'none', // none/fade/slide/convex/concave/zoom
+        // The maximum number of pages a single slide can expand onto when printing
+        // to PDF, unlimited by default
+        pdfMaxPagesPerSlide: Number.POSITIVE_INFINITY,
+        // Prints each fragment on a separate slide
+        pdfSeparateFragments: true,
+        // Offset used to reduce the height of content within exported PDF pages.
+        // This exists to account for environment differences based on how you
+        // print to PDF. CLI printing options, like phantomjs and wkpdf, can end
+        // on precisely the total height of the document whereas in-browser
+        // printing has to end one pixel before.
+        pdfPageHeightOffset: -1,
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+        // The display mode that will be used to show slides
+        display: 'block',
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000
+      });
+      // Override SPACE to play / pause the video
+      Reveal.addKeyBinding(
+        {
+          keyCode: 32,
+          key: 'SPACE',
+          description: 'Play / pause video'
+        },
+        () => {
+          var currentVideos = Reveal.getCurrentSlide().slideBackgroundContentElement.getElementsByTagName("video");
+          if (currentVideos.length > 0) {
+            if (currentVideos[0].paused == true) currentVideos[0].play();
+            else currentVideos[0].pause();
+          } else {
+            Reveal.next();
+          }
+        }
+      );
+    </script>
+  
+<a id="theme-switch" href="#" title="Switch light / dark" style="position:fixed;top:10px;right:14px;z-index:50;
+ font:16px/1 sans-serif;padding:6px 9px;border-radius:6px;text-decoration:none;opacity:.55;
+ color:#e8eaf0;background:#14171f;border:1px solid #e8eaf033">☀</a>
+<script>
+(function () {
+  var a = document.getElementById("theme-switch");
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    try { localStorage.setItem("explainer-theme", JSON.stringify(
+      {theme: "light", day: new Date().toDateString()})); } catch (_) {}
+    location.href = "T15_Machine_Learning_explainer-light.html" + location.hash;
+  });
+})();
+</script>
+</body>
+</html>
