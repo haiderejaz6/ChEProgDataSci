@@ -1,0 +1,1297 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>T10 Data Visualization and Linear Regression: concept explainer</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/theme/black.css">
+
+    <!-- Theme used for syntax highlighting of code -->
+    <!-- <link rel="stylesheet" href="lib/css/zenburn.css"> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/highlight/zenburn.css">
+    <!-- <link rel="stylesheet" href="index.css"> -->
+  <style>html,body,.reveal{background:#14171f !important}</style></head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/6a67d7ad52a62c55.mp4"
+          data-background-video-muted
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/f672061daa073f90.mp4"
+          >
+            <aside class="notes" data-markdown>Learning objective: plot process data and time series with Matplotlib and pandas, fit a straight line to data with linregress and scikit-learn, and judge the fit with residuals and R squared before trusting its predictions. Teaches KA-01. Spans two class meetings.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/03ba1685613d8dab.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/3c2a8f24bd5953ba.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/3d747a9bb7a6540a.mp4"
+          >
+            <aside class="notes" data-markdown>Matplotlib is the base plotting library; pandas and seaborn plots are built on it. The object-oriented style, fig, ax = plt.subplots(), gives a handle on each axes and scales to multi-panel figures, so it is worth using from the start rather than the plt.plot shortcut. marker='o' shows the actual measurements, which matters when points are sparse: the line between them is only a guide to the eye. Labels with units are not decoration; a plot without them cannot be checked or reused. This figure is pre-run so it is on screen when the section starts.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/5d374a3f240da6e5.mp4"
+          >
+            <aside class="notes" data-markdown>The parts of a figure. The figure is the whole page, the axes is the rectangle where data is drawn, and every label belongs to the axes.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/bc59cbd0cc6c2f05.mp4"
+          >
+            <aside class="notes" data-markdown>Imports, and one rcParams line so the labels are readable on a projector.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/cc065987553d5cd2.mp4"
+          >
+            <aside class="notes" data-markdown>Imports, and one rcParams line so the labels are readable on a projector.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/a65806806fb28366.mp4"
+          >
+            <aside class="notes" data-markdown>Eight temperature readings, one per minute. The print is added here to show the data.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/2c2a0944f07b91cc.mp4"
+          >
+            <aside class="notes" data-markdown>Eight temperature readings, one per minute. The print is added here to show the data.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/b2bf0f0936a9815a.mp4"
+          >
+            <aside class="notes" data-markdown>A figure and one axes. Empty for now: default limits 0 to 1, no data.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/9749c875f28512e7.mp4"
+          >
+            <aside class="notes" data-markdown>A figure and one axes. Empty for now: default limits 0 to 1, no data.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/2794a078dfac9ce4.mp4"
+          >
+            <aside class="notes" data-markdown>ax.plot draws the line; marker='o' shows the actual measurements.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/2923a65b09fc71d6.mp4"
+          >
+            <aside class="notes" data-markdown>ax.plot draws the line; marker='o' shows the actual measurements.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/4f4246aa0e01d3e3.mp4"
+          >
+            <aside class="notes" data-markdown>Labels with units are not decoration; a plot without them cannot be checked or reused.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/ecc9bd212add7e21.mp4"
+          >
+            <aside class="notes" data-markdown>Labels with units are not decoration; a plot without them cannot be checked or reused.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/3e270583fefafc20.mp4"
+          >
+            <aside class="notes" data-markdown>The notebook's figure is now complete. plt.show() is left out: in the deck the figure is drawn from the real Matplotlib state.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/3f34ba9d8cd5847e.mp4"
+          >
+            <aside class="notes" data-markdown>The notebook's figure is now complete. plt.show() is left out: in the deck the figure is drawn from the real Matplotlib state.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/fdc5a21e8101be76.mp4"
+          >
+            <aside class="notes" data-markdown>Matplotlib is the base plotting library; pandas and seaborn plots are built on it. The object-oriented style, fig, ax = plt.subplots(), gives a handle on each axes and scales to multi-panel figures, so it is worth using from the start rather than the plt.plot shortcut. marker='o' shows the actual measurements, which matters when points are sparse: the line between them is only a guide to the eye. Labels with units are not decoration; a plot without them cannot be checked or reused. This figure is pre-run so it is on screen when the section starts.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/cb0ecdbbd222f321.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: it magnifies an 11 K rise to fill the plot, which is appropriate when the question is about the change (is the reactor drifting?) and misleading when the question is about magnitude (how hot is it relative to zero?). A strong answer names the question the plot is meant to answer; ax.set_ylim(0, 400) would flatten the trend.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/90fa987a4a0f874c.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/ba37139491c839bb.mp4"
+          >
+            <aside class="notes" data-markdown>Every ax.plot call on the same axes adds a series; label plus ax.legend() builds the key. A format string such as '--' or 'o-' sets line style and markers quickly; using style as well as color keeps the plot readable for color-blind viewers and on a grayscale printout. Because V is a NumPy array (T7), each pressure curve is one vectorized line, no loop needed. The van der Waals equation corrects the ideal gas law for the volume the molecules themselves occupy (b) and the attraction between them (a); at large volumes both corrections fade and the curves meet. The constants are standard textbook values for CO2.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/a6465c4e0332a907.mp4"
+          >
+            <aside class="notes" data-markdown>Gas constant and temperature, and the van der Waals constants for CO2. The print is added to show R T.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/69593782264532e5.mp4"
+          >
+            <aside class="notes" data-markdown>Gas constant and temperature, and the van der Waals constants for CO2. The print is added to show R T.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/4c9825bdc9a54548.mp4"
+          >
+            <aside class="notes" data-markdown>Molar volume, 100 points from 0.1 to 1.0 L/mol, a NumPy array.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/4a0ddd3f27b1003f.mp4"
+          >
+            <aside class="notes" data-markdown>Molar volume, 100 points from 0.1 to 1.0 L/mol, a NumPy array.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/ac8f3acdc9e2e3ea.mp4"
+          >
+            <aside class="notes" data-markdown>Each pressure curve is one vectorized line, no loop. The second has the real-gas correction: excluded volume b and attraction a.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/494237adf8c7ed0c.mp4"
+          >
+            <aside class="notes" data-markdown>Each pressure curve is one vectorized line, no loop. The second has the real-gas correction: excluded volume b and attraction a.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/98cf0929ac21f44e.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/4a095626cbc9d44b.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/0a57f1768a3e0d94.mp4"
+          >
+            <aside class="notes" data-markdown>The first series. label= is stored for the legend.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/637ba3c103f0af8b.mp4"
+          >
+            <aside class="notes" data-markdown>The first series. label= is stored for the legend.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/95d41ce33ec4e091.mp4"
+          >
+            <aside class="notes" data-markdown>A second ax.plot adds a series to the same axes; '--' makes it dashed.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/ee25481f4ec74be2.mp4"
+          >
+            <aside class="notes" data-markdown>A second ax.plot adds a series to the same axes; '--' makes it dashed.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/b4ae7897beb2bab1.mp4"
+          >
+            <aside class="notes" data-markdown>Labels with units, and legend() builds the key from the labels.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/f6d9fdd4b80b4450.mp4"
+          >
+            <aside class="notes" data-markdown>Labels with units, and legend() builds the key from the labels.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/4b6ee228d9200e4b.mp4"
+          >
+            <aside class="notes" data-markdown>The gap between the two curves is the real-gas correction. It is large at small volume and fades as V grows: the curves meet.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/07d1ec6ebc1af70b.mp4"
+          >
+            <aside class="notes" data-markdown>Preview of thermodynamics: the plot you just made is the PVT diagram idea.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/484639a4e0f1f870.mp4"
+          >
+            <aside class="notes" data-markdown>Every ax.plot call on the same axes adds a series; label plus ax.legend() builds the key. A format string such as '--' or 'o-' sets line style and markers quickly; using style as well as color keeps the plot readable for color-blind viewers and on a grayscale printout. Because V is a NumPy array (T7), each pressure curve is one vectorized line, no loop needed. The van der Waals equation corrects the ideal gas law for the volume the molecules themselves occupy (b) and the attraction between them (a); at large volumes both corrections fade and the curves meet. The constants are standard textbook values for CO2.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/8b83941b74f97a85.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: below: about 49.9 bar ideal versus 40.0 bar van der Waals. At this volume the attraction term a/V^2 outweighs the excluded-volume term, so molecules pull on each other and hit the walls less hard. At very small V the b term would eventually win.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/5b38830d965924c4.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/7640017ea00a0599.mp4"
+          >
+            <aside class="notes" data-markdown>A univariate time series tracks one quantity (outlet temperature); a multivariate one tracks several (temperature, pressure, and flow from the same unit). Common tasks are smoothing, spotting trends and seasonality, detecting anomalies, and forecasting. pd.date_range builds a regular time index, and Series.plot calls Matplotlib and uses the index as the x-axis. rolling(8).mean() averages each value with the seven before it, two hours at 15-minute sampling: wider windows smooth more but respond later to real changes. The data are synthetic, a slow upward drift plus random noise, generated with a fixed seed as in T4.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/1292b457234ec3b9.mp4"
+          >
+            <aside class="notes" data-markdown>pandas, and a seeded random generator so the noise is the same every time (as in T4).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/7db5c69fb0cd59f3.mp4"
+          >
+            <aside class="notes" data-markdown>pandas, and a seeded random generator so the noise is the same every time (as in T4).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/94ab0ba3a728425c.mp4"
+          >
+            <aside class="notes" data-markdown>A regular time index: 48 readings, 15 minutes apart, 08:00 to 19:45.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/03fc3269e709daec.mp4"
+          >
+            <aside class="notes" data-markdown>A regular time index: 48 readings, 15 minutes apart, 08:00 to 19:45.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/0dba04a2ec9a4233.mp4"
+          >
+            <aside class="notes" data-markdown>Slow upward drift plus random noise, labelled by the time index.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/7c9c3c4187b29c85.mp4"
+          >
+            <aside class="notes" data-markdown>Slow upward drift plus random noise, labelled by the time index.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/fadd133293ccbf9a.mp4"
+          >
+            <aside class="notes" data-markdown>Series.plot calls Matplotlib and uses the index as the x-axis; alpha=0.5 makes the raw line faint so the smooth one stands out.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/71f6d89582f1bb47.mp4"
+          >
+            <aside class="notes" data-markdown>Series.plot calls Matplotlib and uses the index as the x-axis; alpha=0.5 makes the raw line faint so the smooth one stands out.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/8947feef231d4b4b.mp4"
+          >
+            <aside class="notes" data-markdown>The smooth curve starts after the first 7 points: a window of 8 needs 8 readings.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/ae7af5a8b4a8ab96.mp4"
+          >
+            <aside class="notes" data-markdown>The smooth curve starts after the first 7 points: a window of 8 needs 8 readings.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/0ee3efa6e40c0c19.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/b6cb4bd00e04e2ab.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/016df40578e996a0.mp4"
+          >
+            <aside class="notes" data-markdown>rolling(8).mean() averages each value with the seven before it: two hours at 15-minute sampling. Wider windows smooth more but respond later.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/c5b9d1c3f29fb506.mp4"
+          >
+            <aside class="notes" data-markdown>A univariate time series tracks one quantity (outlet temperature); a multivariate one tracks several (temperature, pressure, and flow from the same unit). Common tasks are smoothing, spotting trends and seasonality, detecting anomalies, and forecasting. pd.date_range builds a regular time index, and Series.plot calls Matplotlib and uses the index as the x-axis. rolling(8).mean() averages each value with the seven before it, two hours at 15-minute sampling: wider windows smooth more but respond later to real changes. The data are synthetic, a slow upward drift plus random noise, generated with a fixed seed as in T4.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/7d636bf280b88455.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: five values: [nan, nan, 353.0, 354.0, 353.0]. A window of 3 needs three readings, so the first two positions have no average and are NaN (not a number, pandas' marker for missing data). The length is preserved so the result lines up with the original index.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/63d529a44fd8217e.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/2f80a6c78a3206d2.mp4"
+          >
+            <aside class="notes" data-markdown>Many engineering relationships are linear, or close to linear over a limited range: a thermocouple's voltage versus temperature, pressure drop versus flow in laminar flow, a calibration curve for an analyzer. The slope's units are y-units per x-unit (here mV per degree), and it often has a physical meaning, such as sensitivity. The intercept is the value at x = 0, which may be outside the measured range and so not physically meaningful. Simple linear regression, next, estimates m and b from noisy data rather than assuming them. A type K thermocouple produces roughly 0.041 mV per degree C near room temperature, the value used here.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/ab7638cab47e37be.mp4"
+          >
+            <aside class="notes" data-markdown>Many engineering relationships are linear, or close to linear over a limited range: a thermocouple's voltage versus temperature, pressure drop versus flow in laminar flow, a calibration curve for an analyzer. The slope's units are y-units per x-unit (here mV per degree), and it often has a physical meaning, such as sensitivity. The intercept is the value at x = 0, which may be outside the measured range and so not physically meaningful. Simple linear regression, next, estimates m and b from noisy data rather than assuming them. A type K thermocouple produces roughly 0.041 mV per degree C near room temperature, the value used here.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/7d0dffd4b71d85e6.mp4"
+          >
+            <aside class="notes" data-markdown>The slope has units mV per C: the thermocouple's sensitivity. The intercept is the output at 0 C.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/372b42cba2e6c642.mp4"
+          >
+            <aside class="notes" data-markdown>The slope has units mV per C: the thermocouple's sensitivity. The intercept is the output at 0 C.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/9c4495dbf9e02b01.mp4"
+          >
+            <aside class="notes" data-markdown>Vectorized: one line gives the output at all three temperatures. The three points sit on the line.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/bcba77998482bbfe.mp4"
+          >
+            <aside class="notes" data-markdown>Vectorized: one line gives the output at all three temperatures. The three points sit on the line.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/e277f04d36d3bee5.mp4"
+          >
+            <aside class="notes" data-markdown>Many engineering relationships are linear, or close to linear over a limited range: a thermocouple's voltage versus temperature, pressure drop versus flow in laminar flow, a calibration curve for an analyzer. The slope's units are y-units per x-unit (here mV per degree), and it often has a physical meaning, such as sensitivity. The intercept is the value at x = 0, which may be outside the measured range and so not physically meaningful. Simple linear regression, next, estimates m and b from noisy data rather than assuming them. A type K thermocouple produces roughly 0.041 mV per degree C near room temperature, the value used here.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/874c7865e9052158.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 2.5 is kg/h per mA and -10 is kg/h. The negative intercept is the flow the line predicts at zero signal, which is impossible; it means the line is only valid inside the calibrated range (for a 4 to 20 mA signal it starts at 0 kg/h at 4 mA).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/d5aac0c78a8a407d.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/49e9baf6717a2750.mp4"
+          >
+            <aside class="notes" data-markdown>Least squares chooses the slope and intercept that minimize the sum of squared vertical distances between the data and the line. The fitted slope is close to, but not exactly, the true 0.041, because of the noise; more calibration points would tighten it. rvalue, the Pearson correlation coefficient, runs from -1 to 1: its sign follows the slope, and values near plus or minus 1 mean the points lie close to a line. linregress also returns a p-value and the standard error of the slope, which statistics courses use to judge whether the slope is real. The calibration data are synthetic, generated from the known line plus random noise.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/8024ea707d3de651.mp4"
+          >
+            <aside class="notes" data-markdown>SciPy's stats module, and a fresh seeded generator so the calibration noise is repeatable.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/1bb0931e06e5cacb.mp4"
+          >
+            <aside class="notes" data-markdown>SciPy's stats module, and a fresh seeded generator so the calibration noise is repeatable.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/e67deb44642da58b.mp4"
+          >
+            <aside class="notes" data-markdown>Seven bath temperatures and readings: the true line 0.041 mV per C plus noise. The print is added to show the readings.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/a3e2dd9cb696f41a.mp4"
+          >
+            <aside class="notes" data-markdown>Seven bath temperatures and readings: the true line 0.041 mV per C plus noise. The print is added to show the readings.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/36a4252a959cf965.mp4"
+          >
+            <aside class="notes" data-markdown>Least squares chooses the slope and intercept that minimize the sum of squared vertical distances between the data and the line. The fitted slope is close to, but not exactly, the true 0.041, because of the noise; more calibration points would tighten it. rvalue, the Pearson correlation coefficient, runs from -1 to 1: its sign follows the slope, and values near plus or minus 1 mean the points lie close to a line. linregress also returns a p-value and the standard error of the slope, which statistics courses use to judge whether the slope is real. The calibration data are synthetic, generated from the known line plus random noise.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/b3487e9837f804b3.mp4"
+          >
+            <aside class="notes" data-markdown>Least squares chooses the slope and intercept that minimize the sum of squared vertical distances between the data and the line. The fitted slope is close to, but not exactly, the true 0.041, because of the noise; more calibration points would tighten it. rvalue, the Pearson correlation coefficient, runs from -1 to 1: its sign follows the slope, and values near plus or minus 1 mean the points lie close to a line. linregress also returns a p-value and the standard error of the slope, which statistics courses use to judge whether the slope is real. The calibration data are synthetic, generated from the known line plus random noise.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/84ca8d87819641b5.mp4"
+          >
+            <aside class="notes" data-markdown>Least squares chooses the slope and intercept that minimize the sum of squared vertical distances between the data and the line. The fitted slope is close to, but not exactly, the true 0.041, because of the noise; more calibration points would tighten it. rvalue, the Pearson correlation coefficient, runs from -1 to 1: its sign follows the slope, and values near plus or minus 1 mean the points lie close to a line. linregress also returns a p-value and the standard error of the slope, which statistics courses use to judge whether the slope is real. The calibration data are synthetic, generated from the known line plus random noise.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/0302d82b1cdc85d9.mp4"
+          >
+            <aside class="notes" data-markdown>Least squares chooses the slope and intercept that minimize the sum of squared vertical distances between the data and the line. The fitted slope is close to, but not exactly, the true 0.041, because of the noise; more calibration points would tighten it. rvalue, the Pearson correlation coefficient, runs from -1 to 1: its sign follows the slope, and values near plus or minus 1 mean the points lie close to a line. linregress also returns a p-value and the standard error of the slope, which statistics courses use to judge whether the slope is real. The calibration data are synthetic, generated from the known line plus random noise.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/47458148e169359c.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: about 7.4 mV (0.041 x 180 = 7.38, plus a small intercept). The exact value depends on the fitted numbers; the point is that prediction is just the line equation evaluated at a new x.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/edfdc356bd4d4827.mp4"
+          >
+            <aside class="notes" data-markdown>Class break. Covered so far: Matplotlib plots, several series, time series and rolling means, linear relationships, fitting with linregress.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/02161d24265d8c0c.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/630690b058ba4faa.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/ee623b438bf71f4d.mp4"
+          >
+            <aside class="notes" data-markdown>Markers for data and a line for the model is the convention: it separates what was measured from what was fitted. A straight line only needs two points to draw, which is why T_line has just two values; a curved model would need a dense linspace. Always plot the data with the fit before trusting any statistic: data with very different shapes can share the same r value (Anscombe's quartet is the classic example), and only a plot reveals curvature, outliers, or clusters. seaborn's regplot does data, fit, and a confidence band in one call, built on these same Matplotlib pieces.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/c3a59c70b5daca0b.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/b64ddceef272af0f.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/64b6a3329875658c.mp4"
+          >
+            <aside class="notes" data-markdown>Markers for what was measured.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/a6bb2753f2e85253.mp4"
+          >
+            <aside class="notes" data-markdown>Markers for what was measured.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/c2bc2acdb416069f.mp4"
+          >
+            <aside class="notes" data-markdown>A straight line only needs two points to draw, which is why T_line has just two values.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/f0857e3efbace9c7.mp4"
+          >
+            <aside class="notes" data-markdown>A straight line only needs two points to draw, which is why T_line has just two values.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/6ac91896ef6a9693.mp4"
+          >
+            <aside class="notes" data-markdown>Always plot the data with the fit before trusting any statistic.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/d8012aebcd0c4bf4.mp4"
+          >
+            <aside class="notes" data-markdown>Always plot the data with the fit before trusting any statistic.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/fae11f9320f69e3b.mp4"
+          >
+            <aside class="notes" data-markdown>Markers for data and a line for the model is the convention: it separates what was measured from what was fitted. A straight line only needs two points to draw, which is why T_line has just two values; a curved model would need a dense linspace. Always plot the data with the fit before trusting any statistic: data with very different shapes can share the same r value (Anscombe's quartet is the classic example), and only a plot reveals curvature, outliers, or clusters. seaborn's regplot does data, fit, and a confidence band in one call, built on these same Matplotlib pieces.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/a4315be5c6feb0d7.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: no: the scatter is measurement noise, and no straight line can pass through every noisy point. Least squares picks the one line that makes the sum of squared vertical distances as small as possible, balancing points above and below. A line through every point would be fitting the noise.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/0b808345b7c331da.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/6cc6e948eafb8e72.mp4"
+          >
+            <aside class="notes" data-markdown>Inverting the fitted line turns a calibration into a measurement: read the voltage, compute the temperature. Inside the calibrated range, the line is supported by data on both sides. Outside it, the model has no evidence: real thermocouple output is slightly nonlinear, and at high temperature the error grows; many processes change behavior entirely (a phase change, a reaction starting). Regression software will happily return a number for any x, so the responsibility for checking the range is the engineer's. Reporting the calibrated range next to any fitted equation is good practice.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/9ce86219de0479e4.mp4"
+          >
+            <aside class="notes" data-markdown>Inverting the fitted line turns a calibration into a measurement: read the voltage, compute the temperature.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/7bde42b1b328a14a.mp4"
+          >
+            <aside class="notes" data-markdown>Inverting the fitted line turns a calibration into a measurement: read the voltage, compute the temperature.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/8e2318105824f373.mp4"
+          >
+            <aside class="notes" data-markdown>6 mV is inside the calibrated range, so the answer rests on data on both sides: interpolation.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/58768d789709e4fc.mp4"
+          >
+            <aside class="notes" data-markdown>6 mV is inside the calibrated range, so the answer rests on data on both sides: interpolation.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/51808dc74fbaf966.mp4"
+          >
+            <aside class="notes" data-markdown>Inverting the fitted line turns a calibration into a measurement: read the voltage, compute the temperature. Inside the calibrated range, the line is supported by data on both sides. Outside it, the model has no evidence: real thermocouple output is slightly nonlinear, and at high temperature the error grows; many processes change behavior entirely (a phase change, a reaction starting). Regression software will happily return a number for any x, so the responsibility for checking the range is the engineer's. Reporting the calibrated range next to any fitted equation is good practice.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/ff8a32dc118f71cb.mp4"
+          >
+            <aside class="notes" data-markdown>Inverting the fitted line turns a calibration into a measurement: read the voltage, compute the temperature. Inside the calibrated range, the line is supported by data on both sides. Outside it, the model has no evidence: real thermocouple output is slightly nonlinear, and at high temperature the error grows; many processes change behavior entirely (a phase change, a reaction starting). Regression software will happily return a number for any x, so the responsibility for checking the range is the engineer's. Reporting the calibrated range next to any fitted equation is good practice.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/08971fb9f6ca04b6.mp4"
+          >
+            <aside class="notes" data-markdown>Inverting the fitted line turns a calibration into a measurement: read the voltage, compute the temperature. Inside the calibrated range, the line is supported by data on both sides. Outside it, the model has no evidence: real thermocouple output is slightly nonlinear, and at high temperature the error grows; many processes change behavior entirely (a phase change, a reaction starting). Regression software will happily return a number for any x, so the responsibility for checking the range is the engineer's. Reporting the calibrated range next to any fitted equation is good practice.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/78a3e12709d102f5.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: no, not without checking: 45 mV is far beyond the 0 to 300 C calibration, so the answer rests on assuming the line stays straight. Calibrate at higher temperatures, or use the standard reference table for the thermocouple type, before trusting it.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/abb98c5c3f3be9bf.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/f18704f75028a8a8.mp4"
+          >
+            <aside class="notes" data-markdown>Residuals are what the model fails to explain. For a good linear model they look like random noise: no trend, no curve, no funnel shape when plotted against x; a curved residual pattern means a straight line is the wrong model even if R squared is high. For a least-squares fit with an intercept, the residuals always sum to (numerically) zero. R squared equals r squared for simple linear regression; 0.99 is typical for a calibration and far higher than most process data will give. A high R squared does not prove causation or that the model extrapolates.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/2f557c99cf2dcac4.mp4"
+          >
+            <aside class="notes" data-markdown>A residual is the vertical gap between a point and the line. Green: the point is above the line. Red: below.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/80f047600b769a3d.mp4"
+          >
+            <aside class="notes" data-markdown>Predicted readings: the line evaluated at each calibration temperature.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/fcb90915e1d5753f.mp4"
+          >
+            <aside class="notes" data-markdown>Predicted readings: the line evaluated at each calibration temperature.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/278f10489a6a0928.mp4"
+          >
+            <aside class="notes" data-markdown>Measured minus predicted: seven residuals, a few hundredths to a fifth of a mV.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/82907dde148c2d0f.mp4"
+          >
+            <aside class="notes" data-markdown>Measured minus predicted: seven residuals, a few hundredths to a fifth of a mV.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/bde80bf2dfc90d56.mp4"
+          >
+            <aside class="notes" data-markdown>Plotting the residuals against x: a good linear model leaves random noise around zero, with no trend, curve or funnel shape.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/fd110f3fa40cd688.mp4"
+          >
+            <aside class="notes" data-markdown>Residuals are what the model fails to explain. For a good linear model they look like random noise: no trend, no curve, no funnel shape when plotted against x; a curved residual pattern means a straight line is the wrong model even if R squared is high. For a least-squares fit with an intercept, the residuals always sum to (numerically) zero. R squared equals r squared for simple linear regression; 0.99 is typical for a calibration and far higher than most process data will give. A high R squared does not prove causation or that the model extrapolates.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/2ae7d8f12d91c30f.mp4"
+          >
+            <aside class="notes" data-markdown>Residuals are what the model fails to explain. For a good linear model they look like random noise: no trend, no curve, no funnel shape when plotted against x; a curved residual pattern means a straight line is the wrong model even if R squared is high. For a least-squares fit with an intercept, the residuals always sum to (numerically) zero. R squared equals r squared for simple linear regression; 0.99 is typical for a calibration and far higher than most process data will give. A high R squared does not prove causation or that the model extrapolates.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/8267d1b52038cd1a.mp4"
+          >
+            <aside class="notes" data-markdown>Residuals are what the model fails to explain. For a good linear model they look like random noise: no trend, no curve, no funnel shape when plotted against x; a curved residual pattern means a straight line is the wrong model even if R squared is high. For a least-squares fit with an intercept, the residuals always sum to (numerically) zero. R squared equals r squared for simple linear regression; 0.99 is typical for a calibration and far higher than most process data will give. A high R squared does not prove causation or that the model extrapolates.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/ab5e646d682f7aa4.mp4"
+          >
+            <aside class="notes" data-markdown>For a least-squares fit with an intercept, the residuals always sum to (numerically) zero: the line balances the points above against those below.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/758f5df25891c4ab.mp4"
+          >
+            <aside class="notes" data-markdown>Zero up to rounding error in the sixteenth digit.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/b973346a76696ab3.mp4"
+          >
+            <aside class="notes" data-markdown>Zero up to rounding error in the sixteenth digit.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/f74fe6639c8745ea.mp4"
+          >
+            <aside class="notes" data-markdown>Residuals are what the model fails to explain. For a good linear model they look like random noise: no trend, no curve, no funnel shape when plotted against x; a curved residual pattern means a straight line is the wrong model even if R squared is high. For a least-squares fit with an intercept, the residuals always sum to (numerically) zero. R squared equals r squared for simple linear regression; 0.99 is typical for a calibration and far higher than most process data will give. A high R squared does not prove causation or that the model extrapolates.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/0d58fd0e5205da30.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 2.0 1.0 1.0 (possibly with floating-point noise in the last digit). With no scatter, the line explains all of the variation, so R squared is 1.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/9711846c440258a1.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/c163e8dc5db74c93.mp4"
+          >
+            <aside class="notes" data-markdown>Nothing in the code is specific to thermocouples: linregress, the plot, and the residual checks apply unchanged to any x and y. Ultimate tensile strength (UTS) of plain carbon steel rises with carbon content over roughly this range, because carbon forms hard iron carbide; ductility falls at the same time. The numbers here are synthetic, generated around a straight line to show the method, and real steel data depend strongly on heat treatment. Material selection for process equipment trades strength against ductility, weldability, and corrosion resistance.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/0dc3d86f53ae3bd8.mp4"
+          >
+            <aside class="notes" data-markdown>Seven steels from 0.1 to 0.8 wt% carbon, and a fresh seeded generator.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/d6a6fee68e56b21e.mp4"
+          >
+            <aside class="notes" data-markdown>Seven steels from 0.1 to 0.8 wt% carbon, and a fresh seeded generator.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/2987d2bd2dcdfc92.mp4"
+          >
+            <aside class="notes" data-markdown>Synthetic ultimate tensile strength in MPa: a straight line plus noise. The print is added to show the values.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/86913c6639e5544a.mp4"
+          >
+            <aside class="notes" data-markdown>Synthetic ultimate tensile strength in MPa: a straight line plus noise. The print is added to show the values.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/b1730e7e34e79c70.mp4"
+          >
+            <aside class="notes" data-markdown>The same linregress call, on different data, then a fresh figure.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/a601dc47c20e4851.mp4"
+          >
+            <aside class="notes" data-markdown>The same linregress call, on different data, then a fresh figure.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/021d389dfdb161b8.mp4"
+          >
+            <aside class="notes" data-markdown>Nothing in the code is specific to thermocouples.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/ec5140218964b5b0.mp4"
+          >
+            <aside class="notes" data-markdown>Nothing in the code is specific to thermocouples.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/469f51877df0d3d6.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/64d21b4d5e26a7aa.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/c4cd6d2b96184b96.mp4"
+          >
+            <aside class="notes" data-markdown>Nothing in the code is specific to thermocouples: linregress, the plot, and the residual checks apply unchanged to any x and y. Ultimate tensile strength (UTS) of plain carbon steel rises with carbon content over roughly this range, because carbon forms hard iron carbide; ductility falls at the same time. The numbers here are synthetic, generated around a straight line to show the method, and real steel data depend strongly on heat treatment. Material selection for process equipment trades strength against ductility, weldability, and corrosion resistance.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/8b951862b5430ee3.mp4"
+          >
+            <aside class="notes" data-markdown>Nothing in the code is specific to thermocouples: linregress, the plot, and the residual checks apply unchanged to any x and y. Ultimate tensile strength (UTS) of plain carbon steel rises with carbon content over roughly this range, because carbon forms hard iron carbide; ductility falls at the same time. The numbers here are synthetic, generated around a straight line to show the method, and real steel data depend strongly on heat treatment. Material selection for process equipment trades strength against ductility, weldability, and corrosion resistance.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/bdf78a3e00ac909c.mp4"
+          >
+            <aside class="notes" data-markdown>Preview of materials engineering: strength versus carbon content is the classic example.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/a6326b3678fadc0b.mp4"
+          >
+            <aside class="notes" data-markdown>Nothing in the code is specific to thermocouples: linregress, the plot, and the residual checks apply unchanged to any x and y. Ultimate tensile strength (UTS) of plain carbon steel rises with carbon content over roughly this range, because carbon forms hard iron carbide; ductility falls at the same time. The numbers here are synthetic, generated around a straight line to show the method, and real steel data depend strongly on heat treatment. Material selection for process equipment trades strength against ductility, weldability, and corrosion resistance.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/8bbbe2b434d3749b.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: roughly 600 to 650 MPa (the generating line gives 300 + 700 x 0.45 = 615 MPa; the fitted value differs slightly because of the noise). 0.45 is inside the data range, so this is interpolation.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/4f21e2916f98c1a7.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/206bc875ba37fc1d.mp4"
+          >
+            <aside class="notes" data-markdown>The numbers match linregress exactly, since both solve the same least-squares problem; what changes is the interface. Every scikit-learn model is created, then fit on data, then used to predict, and score reports a default quality measure (R squared for regressors). X is 2D because models generally take many input features per sample (temperature, pressure, flow), so even one feature needs an explicit column: reshape(-1, 1) from T7. coef_ holds one slope per feature. T15 swaps LinearRegression for classifiers and adds training and test sets.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/e370f2005f188a6e.mp4"
+          >
+            <aside class="notes" data-markdown>The numbers match linregress exactly, since both solve the same least-squares problem; what changes is the interface. Every scikit-learn model is created, then fit on data, then used to predict, and score reports a default quality measure (R squared for regressors). X is 2D because models generally take many input features per sample (temperature, pressure, flow), so even one feature needs an explicit column: reshape(-1, 1) from T7. coef_ holds one slope per feature. T15 swaps LinearRegression for classifiers and adds training and test sets.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/172c414952a6f25e.mp4"
+          >
+            <aside class="notes" data-markdown>reshape(-1, 1): as many rows as needed, one column. Shape (7, 1): 7 samples, 1 feature.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/4f7a07696052d244.mp4"
+          >
+            <aside class="notes" data-markdown>reshape(-1, 1): as many rows as needed, one column. Shape (7, 1): 7 samples, 1 feature.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/ad5d2b3927276eae.mp4"
+          >
+            <aside class="notes" data-markdown>Create the model, then fit it: the learned slope and intercept are stored inside the model.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/01728c0eb660c512.mp4"
+          >
+            <aside class="notes" data-markdown>Create the model, then fit it: the learned slope and intercept are stored inside the model.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/43fb86e657859787.mp4"
+          >
+            <aside class="notes" data-markdown>The numbers match linregress exactly: both solve the same least-squares problem. coef_ holds one slope per feature.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/372cd420a1ded48e.mp4"
+          >
+            <aside class="notes" data-markdown>The numbers match linregress exactly: both solve the same least-squares problem. coef_ holds one slope per feature.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/473bc7d98f4dd42d.mp4"
+          >
+            <aside class="notes" data-markdown>Same prediction as before, 7.39 mV. predict also wants 2D input: one sample, one feature.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/91f434d29373b8d9.mp4"
+          >
+            <aside class="notes" data-markdown>Same prediction as before, 7.39 mV. predict also wants 2D input: one sample, one feature.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/b3b9bcf369e1c7b2.mp4"
+          >
+            <aside class="notes" data-markdown>score reports R squared for regressors.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/187dc7f9e06914a1.mp4"
+          >
+            <aside class="notes" data-markdown>score reports R squared for regressors.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/e95ed9ace02cf118.mp4"
+          >
+            <aside class="notes" data-markdown>The numbers match linregress exactly, since both solve the same least-squares problem; what changes is the interface. Every scikit-learn model is created, then fit on data, then used to predict, and score reports a default quality measure (R squared for regressors). X is 2D because models generally take many input features per sample (temperature, pressure, flow), so even one feature needs an explicit column: reshape(-1, 1) from T7. coef_ holds one slope per feature. T15 swaps LinearRegression for classifiers and adds training and test sets.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/a0ade59afccf6b4d.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: it raises ValueError asking for a 2D array. scikit-learn cannot tell whether a 1D array is 7 samples of one feature or one sample of 7 features, so it requires the shape to be explicit. reshape(-1, 1) says 7 samples, 1 feature.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#14171f"
+          data-background-video="T10_Linear_Regression_explainer-dark_assets/aaf7a9cda5981c82.mp4"
+          >
+            <aside class="notes" data-markdown>Lab practice: calibrate a sensor from noisy data, plot data plus fit plus residuals, and compare ideal and van der Waals curves for another gas. Next lecture: T15, machine learning.</aside>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/notes.js"></script>
+
+    <!-- To include plugins, see: https://revealjs.com/plugins/ -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/markdown.js"></script>
+
+    <!-- <script src="index.js"></script> -->
+    <script>
+      Reveal.initialize({
+        /// The list of RevealJS plugins.
+        plugins: [ RevealMarkdown, RevealNotes ],
+        // The "normal" size of the presentation, aspect ratio will
+        // be preserved when the presentation is scaled to fit different
+        // resolutions. Can be specified using percentage units.
+        width: '100%',
+        height: '100%',
+        // Factor of the display size that should remain empty around
+        // the content
+        margin: 0.04,
+        // Bounds for smallest/largest possible scale to apply to content
+        minScale: 0.2,
+        maxScale: 2.0,
+        // Display presentation control arrows
+        controls: true,
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: true,
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+        // Display a presentation progress bar
+        progress: true,
+        // Display the page number of the current slide
+        // - true:    Show slide number
+        // - false:   Hide slide number
+        //
+        // Can optionally be set as a string that specifies the number formatting:
+        // - "h.v":   Horizontal . vertical slide number (default)
+        // - "h/v":   Horizontal / vertical slide number
+        // - "c":   Flattened slide number
+        // - "c/t":   Flattened slide number / total slides
+        //
+        // Alternatively, you can provide a function that returns the slide
+        // number for the current slide. The function should take in a slide
+        // object and return an array with one string [slideNumber] or
+        // three strings [n1,delimiter,n2]. See #formatSlideNumber().
+        slideNumber: 'c/t',
+        // Can be used to limit the contexts in which the slide number appears
+        // - "all":      Always show the slide number
+        // - "print":    Only when printing to PDF
+        // - "speaker":  Only in the speaker view
+        showSlideNumber: 'all',
+        // Use 1 based indexing for # links to match slide number (default is zero
+        // based)
+        hashOneBasedIndex: false,
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: false,
+        // Enable support for jump-to-slide navigation shortcuts
+        jumpToSlide: true,
+        // Push each slide change to the browser history.  Implies `hash: true`
+        history: false,
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+        // Optional function that blocks keyboard events when retuning false
+        //
+        // If you set this to 'focused', we will only capture keyboard events
+        // for embedded decks when they are in focus
+        keyboardCondition: null,
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+        // Enable the slide overview mode
+        overview: true,
+        // Vertical centering of slides
+        center: true,
+        // Enables touch navigation on devices with touch input
+        touch: true,
+        // Loop the presentation
+        loop: false,
+        // Change the presentation direction to be RTL
+        rtl: false,
+        // Changes the behavior of our navigation directions.
+        //
+        // "default"
+        // Left/right arrow keys step between horizontal slides, up/down
+        // arrow keys step between vertical slides. Space key steps through
+        // all slides (both horizontal and vertical).
+        //
+        // "linear"
+        // Removes the up/down arrows. Left/right arrows step through all
+        // slides (both horizontal and vertical).
+        //
+        // "grid"
+        // When this is enabled, stepping left/right from a vertical stack
+        // to an adjacent vertical stack will land you at the same vertical
+        // index.
+        //
+        // Consider a deck with six slides ordered in two vertical stacks:
+        // 1.1    2.1
+        // 1.2    2.2
+        // 1.3    2.3
+        //
+        // If you're on slide 1.3 and navigate right, you will normally move
+        // from 1.3 -> 2.1. If "grid" is used, the same navigation takes you
+        // from 1.3 -> 2.3.
+        navigationMode: 'default',
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+        // Turns fragments on and off globally
+        fragments: true,
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: true,
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+        // Flags if we should show a help overlay when the question-mark
+        // key is pressed
+        help: true,
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+        // Global override for autolaying embedded media (video/audio/iframe)
+        // - null:   Media will only autoplay if data-autoplay is present
+        // - true:   All media will autoplay, regardless of individual setting
+        // - false:  No media will autoplay, regardless of individual setting
+        autoPlayMedia: null,
+        // Global override for preloading lazy-loaded iframes
+        // - null:   Iframes with data-src AND data-preload will be loaded when within
+        //           the viewDistance, iframes with only data-src will be loaded when visible
+        // - true:   All iframes with data-src will be loaded when within the viewDistance
+        // - false:  All iframes with data-src will be loaded only when visible
+        preloadIframes: null,
+        // Can be used to globally disable auto-animation
+        autoAnimate: true,
+        // Optionally provide a custom element matcher that will be
+        // used to dictate which elements we can animate between.
+        autoAnimateMatcher: null,
+        // Default settings for our auto-animate transitions, can be
+        // overridden per-slide or per-element via data arguments
+        autoAnimateEasing: 'ease',
+        autoAnimateDuration: 1.0,
+        autoAnimateUnmatched: true,
+        // CSS properties that can be auto-animated. Position & scale
+        // is matched separately so there's no need to include styles
+        // like top/right/bottom/left, width/height or margin.
+        autoAnimateStyles: ['opacity', 'color', 'background-color', 'padding', 'font-size', 'line-height', 'letter-spacing', 'border-width', 'border-color', 'border-radius', 'outline', 'outline-offset'],
+        // Controls automatic progression to the next slide
+        // - 0:      Auto-sliding only happens if the data-autoslide HTML attribute
+        //           is present on the current slide or fragment
+        // - 1+:     All slides will progress automatically at the given interval
+        // - false:  No auto-sliding, even if data-autoslide is present
+        autoSlide: 0,
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+        // Use this method for navigation when auto-sliding (defaults to navigateNext)
+        autoSlideMethod: null,
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+        // Opens links in an iframe preview overlay
+        // Add `data-preview-link` and `data-preview-link="false"` to customize each link
+        // individually
+        previewLinks: false,
+        // Exposes the reveal.js API through window.postMessage
+        postMessage: true,
+        // Dispatches all reveal.js events to the parent window through postMessage
+        postMessageEvents: false,
+        // Focuses body when page changes visibility to ensure keyboard shortcuts work
+        focusBodyOnPageVisibilityChange: true,
+        // Transition style
+        transition: 'none', // none/fade/slide/convex/concave/zoom
+        // Transition speed
+        transitionSpeed: 'default', // default/fast/slow
+        // Transition style for full page slide backgrounds
+        backgroundTransition: 'none', // none/fade/slide/convex/concave/zoom
+        // The maximum number of pages a single slide can expand onto when printing
+        // to PDF, unlimited by default
+        pdfMaxPagesPerSlide: Number.POSITIVE_INFINITY,
+        // Prints each fragment on a separate slide
+        pdfSeparateFragments: true,
+        // Offset used to reduce the height of content within exported PDF pages.
+        // This exists to account for environment differences based on how you
+        // print to PDF. CLI printing options, like phantomjs and wkpdf, can end
+        // on precisely the total height of the document whereas in-browser
+        // printing has to end one pixel before.
+        pdfPageHeightOffset: -1,
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+        // The display mode that will be used to show slides
+        display: 'block',
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000
+      });
+      // Override SPACE to play / pause the video
+      Reveal.addKeyBinding(
+        {
+          keyCode: 32,
+          key: 'SPACE',
+          description: 'Play / pause video'
+        },
+        () => {
+          var currentVideos = Reveal.getCurrentSlide().slideBackgroundContentElement.getElementsByTagName("video");
+          if (currentVideos.length > 0) {
+            if (currentVideos[0].paused == true) currentVideos[0].play();
+            else currentVideos[0].pause();
+          } else {
+            Reveal.next();
+          }
+        }
+      );
+    </script>
+  
+<a id="theme-switch" href="#" title="Switch light / dark" style="position:fixed;top:10px;right:14px;z-index:50;
+ font:16px/1 sans-serif;padding:6px 9px;border-radius:6px;text-decoration:none;opacity:.55;
+ color:#e8eaf0;background:#14171f;border:1px solid #e8eaf033">☀</a>
+<script>
+(function () {
+  var a = document.getElementById("theme-switch");
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    try { localStorage.setItem("explainer-theme", JSON.stringify(
+      {theme: "light", day: new Date().toDateString()})); } catch (_) {}
+    location.href = "T10_Linear_Regression_explainer-light.html" + location.hash;
+  });
+})();
+</script>
+</body>
+</html>
