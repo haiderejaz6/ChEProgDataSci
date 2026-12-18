@@ -30,6 +30,8 @@ LECTURES = {
            "T8 Strings: concept explainer"),
     "t9": ("t9_files_explainer.py", "T9FilesExplainer", "T9_Files_and_Exceptions_explainer",
            "T9 Files and Exceptions: concept explainer"),
+    "t10": ("t10_regression_explainer.py", "T10RegressionExplainer", "T10_Linear_Regression_explainer",
+            "T10 Data Visualization and Linear Regression: concept explainer"),
 }
 LIGHT_FROM, LIGHT_UNTIL = 7, 19  # light theme for hours [7, 19)
 
