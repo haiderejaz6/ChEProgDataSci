@@ -20,6 +20,7 @@ notes and answers are the speaker notes.
 | T9 Files and Exceptions | `t9_files_explainer.py` | `T9_Files_and_Exceptions_explainer.html` |
 | T10 Data Visualization and Linear Regression | `t10_regression_explainer.py` | `T10_Linear_Regression_explainer.html` |
 | T15 Machine Learning | `t15_ml_explainer.py` | `T15_Machine_Learning_explainer.html` |
+| R2 T10 + T15 Exam Essentials (one hour) | `r2_exam_essentials_explainer.py` | `R2_T10_T15_Exam_Essentials_explainer.html` |
 
 Shared plumbing (frame, palette, code chunks, character boxes) is in `explainer_base.py`; each
 lecture's file subclasses `ExplainerBase`.
