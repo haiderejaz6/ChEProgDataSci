@@ -34,6 +34,8 @@ LECTURES = {
             "T10 Data Visualization and Linear Regression: concept explainer"),
     "t15": ("t15_ml_explainer.py", "T15MLExplainer", "T15_Machine_Learning_explainer",
             "T15 Machine Learning: concept explainer"),
+    "r2": ("r2_exam_essentials_explainer.py", "R2ExamEssentialsExplainer", "R2_T10_T15_Exam_Essentials_explainer",
+           "R2 T10 + T15 Essentials: concept explainer"),
 }
 LIGHT_FROM, LIGHT_UNTIL = 7, 19  # light theme for hours [7, 19)
 

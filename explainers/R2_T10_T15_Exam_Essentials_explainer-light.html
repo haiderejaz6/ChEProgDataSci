@@ -1,0 +1,1166 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>R2 T10 + T15 Essentials: concept explainer</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/theme/black.css">
+
+    <!-- Theme used for syntax highlighting of code -->
+    <!-- <link rel="stylesheet" href="lib/css/zenburn.css"> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/highlight/zenburn.css">
+    <!-- <link rel="stylesheet" href="index.css"> -->
+  <style>html,body,.reveal{background:#fbfaf7 !important}</style></head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/e2b8b960666c05ce.mp4"
+          data-background-video-muted
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/bc761657a2659cce.mp4"
+          >
+            <aside class="notes" data-markdown>Learning objective: read plotting code and picture the figure, judge a straight-line fit from its residuals, and write a k-NN workflow that reports an honest test score. Teaches KA-01. A one-hour review of T10 and T15; the full notebooks have everything else.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/a19c9519b4e46dca.mp4"
+          >
+            <aside class="notes" data-markdown>the minute budget adds to 57, leaving 3 minutes for the recap. Clock targets: Section 2 by 0:08, Section 3 by 0:15, Section 4 by 0:22, Part B by 0:33, Section 6 by 0:41, Section 7 by 0:49, recap by 0:57.  If you fall behind: drop the bar chart in Section 2, give the funnel pattern in Section 4 ten seconds, skip the extrapolation slide. Never drop Sections 6 or 7.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/8c77426a0ce2b25e.mp4"
+          >
+            <aside class="notes" data-markdown>Clock targets: Section 2 by 0:08, Section 3 by 0:15, Section 4 by 0:22, Part B by 0:33.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/08c2330e616a5041.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/b02f87f7735b9503.mp4"
+          >
+            <aside class="notes" data-markdown>Read the figure off the code before looking at it: five points, squares joined by a dashed line, x from 0 to 40, y from 8.0 down to 4.8. xlabel sets the x-axis label only; title is separate; legend needs label= in plot plus plt.legend(). The order rule: a variable must exist before it is plotted, labels and the title can go anywhere before show, and show comes last because it displays (and in scripts, finishes) the figure. Context: dissolved oxygen falls as cells start consuming it, the kind of trend a bioprocess engineer watches.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/8420a25385a821ab.mp4"
+          >
+            <aside class="notes" data-markdown>Three format strings from the notebook's table. o is a dot marker, s a square marker, - a solid line, -- a dashed line. A marker alone draws no line. Order in a script: data first, then plot, then labels and title, then plt.show() last.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/2963e5b6a0695e9c.mp4"
+          >
+            <aside class="notes" data-markdown>Context: dissolved oxygen falls as cells start consuming it, the kind of trend a bioprocess engineer watches. Data first.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/fba185ea56431436.mp4"
+          >
+            <aside class="notes" data-markdown>Context: dissolved oxygen falls as cells start consuming it, the kind of trend a bioprocess engineer watches. Data first.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/1627932bd16fe0c9.mp4"
+          >
+            <aside class="notes" data-markdown>Ask before clicking: five points, what marker, what line? Squares joined by a dashed line.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/9f5fa1acfa85026b.mp4"
+          >
+            <aside class="notes" data-markdown>Ask before clicking: five points, what marker, what line? Squares joined by a dashed line.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/68bc7a7b2b6b887d.mp4"
+          >
+            <aside class="notes" data-markdown>Read the figure off the code before looking at it: five points, squares joined by a dashed line, x from 0 to 40, y from 8.0 down to 4.8. xlabel sets the x-axis label only; title is separate; legend needs label= in plot plus plt.legend(). The order rule: a variable must exist before it is plotted, labels and the title can go anywhere before show, and show comes last because it displays (and in scripts, finishes) the figure. Context: dissolved oxygen falls as cells start consuming it, the kind of trend a bioprocess engineer watches.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/469636bb34d4cebe.mp4"
+          >
+            <aside class="notes" data-markdown>Read the figure off the code before looking at it: five points, squares joined by a dashed line, x from 0 to 40, y from 8.0 down to 4.8. xlabel sets the x-axis label only; title is separate; legend needs label= in plot plus plt.legend(). The order rule: a variable must exist before it is plotted, labels and the title can go anywhere before show, and show comes last because it displays (and in scripts, finishes) the figure. Context: dissolved oxygen falls as cells start consuming it, the kind of trend a bioprocess engineer watches.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/fe1156665264d692.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 1. Conventional: d, b, e, c, f, a (or f before c). Accept c and f anywhere before a: labels and titles only have to come before show. d must precede b, and b must precede e. 2. Square markers only: "s" has a marker but no line style. 3. From 0 (at L = 0, since exp(0) = 1) up to about 0.91 (1 - exp(-2.4) at L = 3). Cold-call: "What does plt.xlabel set?" Wanted: the x-axis label, nothing else.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/715ab61b18d6ef8d.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 1. Conventional: d, b, e, c, f, a (or f before c). Accept c and f anywhere before a: labels and titles only have to come before show. d must precede b, and b must precede e. 2. Square markers only: "s" has a marker but no line style. 3. From 0 (at L = 0, since exp(0) = 1) up to about 0.91 (1 - exp(-2.4) at L = 3). Cold-call: "What does plt.xlabel set?" Wanted: the x-axis label, nothing else.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/1e21465a88d6f7c6.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/2f0944594edcb380.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 1. Conventional: d, b, e, c, f, a (or f before c). Accept c and f anywhere before a: labels and titles only have to come before show. d must precede b, and b must precede e. 2. Square markers only: "s" has a marker but no line style. 3. From 0 (at L = 0, since exp(0) = 1) up to about 0.91 (1 - exp(-2.4) at L = 3). Cold-call: "What does plt.xlabel set?" Wanted: the x-axis label, nothing else.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/949c7bce1d292a6d.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 1. Conventional: d, b, e, c, f, a (or f before c). Accept c and f anywhere before a: labels and titles only have to come before show. d must precede b, and b must precede e. 2. Square markers only: "s" has a marker but no line style. 3. From 0 (at L = 0, since exp(0) = 1) up to about 0.91 (1 - exp(-2.4) at L = 3). Cold-call: "What does plt.xlabel set?" Wanted: the x-axis label, nothing else.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/9c7db1f9db8f0e34.mp4"
+          >
+            <aside class="notes" data-markdown>Wanted: the x-axis label, nothing else. The title is set by plt.title and a legend needs label= in plot plus plt.legend().</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/dcbc207a34d587f5.mp4"
+          >
+            <aside class="notes" data-markdown>Wanted: the x-axis label, nothing else. The title is set by plt.title and a legend needs label= in plot plus plt.legend().</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/9388d58ad63e6209.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/845388e60537da6e.mp4"
+          >
+            <aside class="notes" data-markdown>With plt.subplots the method names gain set_: ax.set_xlabel, ax.set_title, where the plt shortcut is plt.xlabel.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/84ffcb25708c55c3.mp4"
+          >
+            <aside class="notes" data-markdown>The two numbers are rows then columns. (1, 2): one row, two panels side by side.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/b71415098fd325e0.mp4"
+          >
+            <aside class="notes" data-markdown>(2, 1): two rows, one column, so the panels are stacked.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/68540cc10a45996c.mp4"
+          >
+            <aside class="notes" data-markdown>The same tray temperatures drawn three ways. plot joins the points, scatter leaves dots, bar draws one bar per value.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/aa6f68402c19f22c.mp4"
+          >
+            <aside class="notes" data-markdown>Context: temperature rises down a distillation column, from the light-end top tray to the reboiler. T_tray - 78 is the rise above the top tray.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/e1c2db42be23882c.mp4"
+          >
+            <aside class="notes" data-markdown>Context: temperature rises down a distillation column, from the light-end top tray to the reboiler. T_tray - 78 is the rise above the top tray.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/6f9130306c6309c6.mp4"
+          >
+            <aside class="notes" data-markdown>One row, two panels. Each panel gets its own call.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/adce35da63cdc87e.mp4"
+          >
+            <aside class="notes" data-markdown>One row, two panels. Each panel gets its own call.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/769cd7ed87e889c3.mp4"
+          >
+            <aside class="notes" data-markdown>(1, 2) is rows then columns, so one row of two panels, side by side. ax is an array of panels; ax[0] is the left one. Only ax[0] got set_ylabel, so only the left panel has a y label: this is a common way to lose labels. Point at the figure and show the unlabelled y-axis on the right. With plt.subplots the method names gain set_: ax.set_xlabel, ax.set_title, where the plt shortcut is plt.xlabel. Context: temperature rises down a distillation column, from the light-end top tray to the reboiler.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/694d48fffa9fc99d.mp4"
+          >
+            <aside class="notes" data-markdown>(1, 2) is rows then columns, so one row of two panels, side by side. ax is an array of panels; ax[0] is the left one. Only ax[0] got set_ylabel, so only the left panel has a y label: this is a common way to lose labels. Point at the figure and show the unlabelled y-axis on the right. With plt.subplots the method names gain set_: ax.set_xlabel, ax.set_title, where the plt shortcut is plt.xlabel. Context: temperature rises down a distillation column, from the light-end top tray to the reboiler.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/8b84fdcf5b55d78a.mp4"
+          >
+            <aside class="notes" data-markdown>(1, 2) is rows then columns, so one row of two panels, side by side. ax is an array of panels; ax[0] is the left one. Only ax[0] got set_ylabel, so only the left panel has a y label: this is a common way to lose labels. Point at the figure and show the unlabelled y-axis on the right. With plt.subplots the method names gain set_: ax.set_xlabel, ax.set_title, where the plt shortcut is plt.xlabel. Context: temperature rises down a distillation column, from the light-end top tray to the reboiler.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/4506831f6bb76ba9.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 1. Stacked (2 rows, 1 column). 2. A line: ax[1] is the bottom panel and uses plot. 3. Only the top panel, ax[0]. Follow-up: "What single change puts them side by side?" Wanted: plt.subplots(1, 2).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/59652ea9221981e1.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 1. Stacked (2 rows, 1 column). 2. A line: ax[1] is the bottom panel and uses plot. 3. Only the top panel, ax[0]. Follow-up: "What single change puts them side by side?" Wanted: plt.subplots(1, 2).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/3d446b8f10734e5a.mp4"
+          >
+            <aside class="notes" data-markdown>Wanted: plt.subplots(1, 2): one row, two columns.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/647391d6f5f6c884.mp4"
+          >
+            <aside class="notes" data-markdown>Wanted: plt.subplots(1, 2): one row, two columns.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/5854d6657d767791.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/0632f7b0123d925b.mp4"
+          >
+            <aside class="notes" data-markdown>rolling(n).mean() is a moving average. Not enough readings yet means NaN.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/b8300c0719ce4968.mp4"
+          >
+            <aside class="notes" data-markdown>Synthetic data: a slow upward drift in a neutralisation tank's pH plus sensor noise, seeded so the plot is the same every time.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/4e25790b88b18503.mp4"
+          >
+            <aside class="notes" data-markdown>Synthetic data: a slow upward drift in a neutralisation tank's pH plus sensor noise, seeded so the plot is the same every time.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/b1aa9f0383cc7e5e.mp4"
+          >
+            <aside class="notes" data-markdown>alpha=0.5 makes the raw line faint so the smooth one will stand out.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/8616fa20a14d3fd7.mp4"
+          >
+            <aside class="notes" data-markdown>alpha=0.5 makes the raw line faint so the smooth one will stand out.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/46df52a05b9738ec.mp4"
+          >
+            <aside class="notes" data-markdown>Point out that the orange curve starts later: positions 0 to 4 are NaN and matplotlib simply skips them. It is smoother than the raw line and sits slightly behind the trend. The data are synthetic: a slow upward drift in a neutralisation tank's pH plus sensor noise, seeded so the plot is the same every time.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/8d76c235cdfb945a.mp4"
+          >
+            <aside class="notes" data-markdown>Point out that the orange curve starts later: positions 0 to 4 are NaN and matplotlib simply skips them. It is smoother than the raw line and sits slightly behind the trend. The data are synthetic: a slow upward drift in a neutralisation tank's pH plus sensor noise, seeded so the plot is the same every time.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/ad7189f22cb084d8.mp4"
+          >
+            <aside class="notes" data-markdown>A window of 6 readings. For positions 0 to 4 there is no full window yet, so the result is NaN.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/1f39240b42523d10.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 1. Ten (same length). 2. Three NaN (n - 1 = 3). 3. 2.3, the mean of 2.0, 2.4, 2.2, 2.6. 4. The rolling curve starts at the fourth reading and is a smoother line through the middle of the raw zigzag. The general rule students should leave with: rolling(n) gives n - 1 NaN at the start.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/8137d25c303ee46d.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 1. Ten (same length). 2. Three NaN (n - 1 = 3). 3. 2.3, the mean of 2.0, 2.4, 2.2, 2.6. 4. The rolling curve starts at the fourth reading and is a smoother line through the middle of the raw zigzag. The general rule students should leave with: rolling(n) gives n - 1 NaN at the start.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/7c70e3d3a382f205.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 1. Ten (same length). 2. Three NaN (n - 1 = 3). 3. 2.3, the mean of 2.0, 2.4, 2.2, 2.6. 4. The rolling curve starts at the fourth reading and is a smoother line through the middle of the raw zigzag. The general rule students should leave with: rolling(n) gives n - 1 NaN at the start.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/2e9d0cd64cb9299c.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 1. Ten (same length). 2. Three NaN (n - 1 = 3). 3. 2.3, the mean of 2.0, 2.4, 2.2, 2.6. 4. The rolling curve starts at the fourth reading and is a smoother line through the middle of the raw zigzag. The general rule students should leave with: rolling(n) gives n - 1 NaN at the start.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/dea928e2573a9f13.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/98ef8f193dd2a70d.mp4"
+          >
+            <aside class="notes" data-markdown>slope has units (mV per C) and is the sensor's sensitivity. Residuals are what the line fails to explain; for a least-squares line with an intercept they sum to zero, so they scatter on both sides of the line. R squared is 0.9999 here. But a high R squared alone does not prove a straight line is the right model, which is what the residual plot on the next slide checks. Extrapolation: the line will return a number for 1000 C, but nothing in the data supports it.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/9d3b6a41a27dbd8b.mp4"
+          >
+            <aside class="notes" data-markdown>A thermocouple calibration: temperature in C, output in mV.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/363c38cf0e2eb3e7.mp4"
+          >
+            <aside class="notes" data-markdown>A thermocouple calibration: temperature in C, output in mV.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/c3a0a773150947ea.mp4"
+          >
+            <aside class="notes" data-markdown>The slope has units (mV per C) and is the sensor's sensitivity. R squared is 0.9999.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/b9cf2616851366d6.mp4"
+          >
+            <aside class="notes" data-markdown>The slope has units (mV per C) and is the sensor's sensitivity. R squared is 0.9999.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/88fd0155eb0a62c5.mp4"
+          >
+            <aside class="notes" data-markdown>Residuals are what the line fails to explain. For a least-squares line with an intercept they sum to zero, so they scatter on both sides of the line.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/476f2ee5162d7d81.mp4"
+          >
+            <aside class="notes" data-markdown>Residuals are what the line fails to explain. For a least-squares line with an intercept they sum to zero, so they scatter on both sides of the line.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/171a244f99a431b9.mp4"
+          >
+            <aside class="notes" data-markdown>The fitted line through the points looks perfect. The residuals check it.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/e8f81cde0f3ed087.mp4"
+          >
+            <aside class="notes" data-markdown>The fitted line through the points looks perfect. The residuals check it.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/0fa25df7e49065ef.mp4"
+          >
+            <aside class="notes" data-markdown>A residual is the vertical gap between a point and the line. Green: the point is above the line. Red: below. The sticks are drawn 20 times too long.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/7de701b71a249a15.mp4"
+          >
+            <aside class="notes" data-markdown>Move each residual down onto a zero line: that is the residual plot.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/3e9d7fd7e3ab93f5.mp4"
+          >
+            <aside class="notes" data-markdown>A good fit leaves residuals that look like noise: no trend, no curve, about the same spread everywhere. A U (or an upside-down arch) means the data bend and a straight line is the wrong model, even if R squared is high. A funnel means the scatter grows with x, so predictions are less reliable at large x. The three patterns are drawn from synthetic residuals. Spend most of the time on the first two.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/b7d5488999cbc529.mp4"
+          >
+            <aside class="notes" data-markdown>Extrapolation: the line will return a number for 1000 C, but nothing in the data supports it.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/0a9ff52fed8b5757.mp4"
+          >
+            <aside class="notes" data-markdown>The line carries on, but no measurement supports it out there.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/e98bc2ec40257d48.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: a U shape: positive at both ends, negative in the middle, because vapour pressure rises exponentially (Antoine equation), so a straight line cuts through the curve. R squared is still about 0.86, which is why you look at the residuals and not only R squared. The fix is a curved model, for example fitting log(P) against 1/T. Values are steam-table saturation pressures.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/cc3c886e1ad8885e.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: a U shape: positive at both ends, negative in the middle, because vapour pressure rises exponentially (Antoine equation), so a straight line cuts through the curve. R squared is still about 0.86, which is why you look at the residuals and not only R squared. The fix is a curved model, for example fitting log(P) against 1/T. Values are steam-table saturation pressures.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/960fa5de441c0879.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: a U shape: positive at both ends, negative in the middle, because vapour pressure rises exponentially (Antoine equation), so a straight line cuts through the curve. R squared is still about 0.86, which is why you look at the residuals and not only R squared. The fix is a curved model, for example fitting log(P) against 1/T. Values are steam-table saturation pressures.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/c815edf82ae005c0.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: a U shape: positive at both ends, negative in the middle, because vapour pressure rises exponentially (Antoine equation), so a straight line cuts through the curve. R squared is still about 0.86, which is why you look at the residuals and not only R squared. The fix is a curved model, for example fitting log(P) against 1/T. Values are steam-table saturation pressures.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/2bf0d6bb1a5cb2bc.mp4"
+          >
+            <aside class="notes" data-markdown>The fix is a curved model: fit ln(P) against 1/T in kelvin. Vapour pressure rises exponentially (Antoine equation).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/1afa3a141bafd869.mp4"
+          >
+            <aside class="notes" data-markdown>Clock targets: Section 6 by 0:41, Section 7 by 0:49, recap by 0:57. Never drop Sections 6 or 7.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/22276c251ccbe7fa.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/e82fe717169f4d42.mp4"
+          >
+            <aside class="notes" data-markdown>two classes (normal, high), one feature (temperature), and k is a third, separate number: how many stored points vote. For 352 K, k = 1 uses 350 (normal); k = 3 uses 350, 358, 345, two normal to one high; k = 5 votes three to two, still normal.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/a60f3713626dac2f.mp4"
+          >
+            <aside class="notes" data-markdown>Import the classifier.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/29fec517ab45137c.mp4"
+          >
+            <aside class="notes" data-markdown>Import the classifier.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/653c83c44b9d3e4a.mp4"
+          >
+            <aside class="notes" data-markdown>Two classes (normal, high), one feature (temperature).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/fe84287f0beec87e.mp4"
+          >
+            <aside class="notes" data-markdown>Two classes (normal, high), one feature (temperature).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/ddb8dec94ef3c9f0.mp4"
+          >
+            <aside class="notes" data-markdown>two classes (normal, high), one feature (temperature), and k is a third, separate number: how many stored points vote. For 352 K, k = 1 uses 350 (normal); k = 3 uses 350, 358, 345, two normal to one high; k = 5 votes three to two, still normal.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/9eb9048f739d1a01.mp4"
+          >
+            <aside class="notes" data-markdown>two classes (normal, high), one feature (temperature), and k is a third, separate number: how many stored points vote. For 352 K, k = 1 uses 350 (normal); k = 3 uses 350, 358, 345, two normal to one high; k = 5 votes three to two, still normal.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/7e9ed9e509dac2aa.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/bb92b8ee51aecf71.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: high. Distances from 355: 3 (358), 5 (350), 7 (362), so the votes are high, normal, high and high wins 2 to 1. With k = 4 the vote can split 2 to 2 (the fourth neighbour is 345 or 365, both 10 away), a tie. scikit-learn breaks it silently (by label order), so the answer is arbitrary; with two classes an odd k avoids that. Show of hands answer: (d).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/8f2d60739c0da1b6.mp4"
+          >
+            <aside class="notes" data-markdown>The fourth neighbour of 355 K is 345 or 365, both 10 away.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/61160992693e193d.mp4"
+          >
+            <aside class="notes" data-markdown>With k = 4 the vote can split 2 to 2 (the fourth neighbour is 345 or 365, both 10 away), a tie. scikit-learn breaks it silently (by label order), so the answer is arbitrary; with two classes an odd k avoids that.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/7bb4013d25a1d225.mp4"
+          >
+            <aside class="notes" data-markdown>Show of hands answer: (d). k is the number of neighbours that vote.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/3bea9507bd29c970.mp4"
+          >
+            <aside class="notes" data-markdown>Show of hands answer: (d). k is the number of neighbours that vote.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/1c80417ea69eddf1.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/82d9a8ecb99fb29f.mp4"
+          >
+            <aside class="notes" data-markdown>The test set exists to measure performance on data the model has never seen.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/1a641fecc500099f.mp4"
+          >
+            <aside class="notes" data-markdown>Step 1: import. The classifier was imported in Section 5.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/f213edf242b33f86.mp4"
+          >
+            <aside class="notes" data-markdown>Step 1: import. The classifier was imported in Section 5.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/0a9dcd4723e2eecb.mp4"
+          >
+            <aside class="notes" data-markdown>Invented data: a batch passes when calcined hot enough for long enough. Two classes.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/3c1d9251f0af472a.mp4"
+          >
+            <aside class="notes" data-markdown>Invented data: a batch passes when calcined hot enough for long enough. Two classes.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/349bc545f717de64.mp4"
+          >
+            <aside class="notes" data-markdown>Step 2: split. Four arrays in a fixed order: X train, X test, y train, y test. The default is a 75/25 split.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/85cb35f0988bb564.mp4"
+          >
+            <aside class="notes" data-markdown>Step 2: split. Four arrays in a fixed order: X train, X test, y train, y test. The default is a 75/25 split.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/1583d266ca3801fc.mp4"
+          >
+            <aside class="notes" data-markdown>80 batches, one dot each. The split shuffles them and holds back a quarter.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/aecd8379f49d9121.mp4"
+          >
+            <aside class="notes" data-markdown>Step 3: create. Two classes, so k = 5 (odd). Nothing has been learned yet.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/b20fc5eb51c97f16.mp4"
+          >
+            <aside class="notes" data-markdown>Step 3: create. Two classes, so k = 5 (odd). Nothing has been learned yet.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/8807a799ce3ed448.mp4"
+          >
+            <aside class="notes" data-markdown>Step 4: fit gets the _tr pair only.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/62d9014f778ac5f0.mp4"
+          >
+            <aside class="notes" data-markdown>Step 4: fit gets the _tr pair only.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/90ecc25fa2ecb9bd.mp4"
+          >
+            <aside class="notes" data-markdown>invented data, a batch passes when calcined hot enough for long enough. train_test_split returns four arrays in a fixed order: X train, X test, y train, y test; default 75/25 split. Walk each line and ask what it needs from the lines above: split needs X and y, fit needs the model to exist, score needs a fitted model. Fit gets the _tr pair, score gets the _te pair. Two classes, so k = 5 (odd).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/dcecb6f350ae2be8.mp4"
+          >
+            <aside class="notes" data-markdown>invented data, a batch passes when calcined hot enough for long enough. train_test_split returns four arrays in a fixed order: X train, X test, y train, y test; default 75/25 split. Walk each line and ask what it needs from the lines above: split needs X and y, fit needs the model to exist, score needs a fitted model. Fit gets the _tr pair, score gets the _te pair. Two classes, so k = 5 (odd).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/d8ffbec969635197.mp4"
+          >
+            <aside class="notes" data-markdown>Fit sees the training rows only. The test rows stay outside until scoring.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/c513dd9d5b229e87.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: b, d, e, c, a, with f and g unused. Accept any order with b before e, d and e before c, and a last. Line f scores on the training rows (a training score). Line g fits on all the data, test rows included, so the later score is graded on rows the model has already seen. Follow-up: "Would n_neighbors=4 be fine for pass/fail?" Wanted: no, an even k can tie; use an odd value.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/18506aabf86dbf46.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: b, d, e, c, a, with f and g unused. Accept any order with b before e, d and e before c, and a last. Line f scores on the training rows (a training score). Line g fits on all the data, test rows included, so the later score is graded on rows the model has already seen. Follow-up: "Would n_neighbors=4 be fine for pass/fail?" Wanted: no, an even k can tie; use an odd value.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/aee306352dba5bb8.mp4"
+          >
+            <aside class="notes" data-markdown>Wanted: no, an even k can tie; use an odd value.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/93a2bdd585e29089.mp4"
+          >
+            <aside class="notes" data-markdown>Wanted: no, an even k can tie; use an odd value.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/f730a648d56e2a94.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/8837f6d1e8e49508.mp4"
+          >
+            <aside class="notes" data-markdown>the labels are random, so there is nothing to learn and an honest score is about 0.5. The training score is still 1.00, because with k = 1 every training point's nearest neighbour is itself. The test score is near chance (0.42 with this seed). The gap is the warning sign. Any code that fits and scores on the same rows reports a training score, whatever the comment or an AI assistant says.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/e2389f0c885f6046.mp4"
+          >
+            <aside class="notes" data-markdown>The labels are random, so there is nothing to learn.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/3904b1dd64dea22f.mp4"
+          >
+            <aside class="notes" data-markdown>The labels are random, so there is nothing to learn.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/09edadbeadc8bd31.mp4"
+          >
+            <aside class="notes" data-markdown>All 200 real points. Blue and red are mixed everywhere: the sensor readings say nothing about the label.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/67344f2165a93420.mp4"
+          >
+            <aside class="notes" data-markdown>150 rows to fit, 50 rows to test.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/f45f34addd379e29.mp4"
+          >
+            <aside class="notes" data-markdown>150 rows to fit, 50 rows to test.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/ad4f2f125cf5700d.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/b1b08bbf426687fa.mp4"
+          >
+            <aside class="notes" data-markdown>1.00: with k = 1 every training point's nearest neighbour is itself.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/2f156cf65626a558.mp4"
+          >
+            <aside class="notes" data-markdown>A zoom on part of the training data. Ask a training point for its nearest stored neighbour and it finds itself, at distance zero.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/dfc871f87612e46b.mp4"
+          >
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/d5f99b41920eee30.mp4"
+          >
+            <aside class="notes" data-markdown>Near chance: 0.42 with this seed.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/29f5e30f705c9433.mp4"
+          >
+            <aside class="notes" data-markdown>Test points (squares) copy the label of their nearest training point. With coin-flip labels that copy is wrong about half the time or more.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/970a95631dbdc230.mp4"
+          >
+            <aside class="notes" data-markdown>the labels are random, so there is nothing to learn and an honest score is about 0.5. The training score is still 1.00, because with k = 1 every training point's nearest neighbour is itself. The test score is near chance (0.42 with this seed). The gap is the warning sign. Any code that fits and scores on the same rows reports a training score, whatever the comment or an AI assistant says.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/62431362cc4420db.mp4"
+          >
+            <aside class="notes" data-markdown>An AI assistant says: This prints the accuracy on new compressors.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/cd058a35820011e6.mp4"
+          >
+            <aside class="notes" data-markdown>Answer: 1. Wrong: the score uses Xc_tr, yc_tr, the same rows as fit, so it is a training score. 2. print(model.score(Xc_te, yc_te)). Follow-up cold-call: "What if there were no split at all, just fit(Xc, yc) then score(Xc, yc)?" Wanted: still a training score; the fix then needs three lines: split, fit on the training pair, score on the test pair.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/437ca10f29180712.mp4"
+          >
+            <aside class="notes" data-markdown>Fix one line: print(model.score(Xc_te, yc_te)).</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/7d3b4b8025a6e829.mp4"
+          >
+            <aside class="notes" data-markdown>Still a training score. The fix then needs three lines: split, fit on the training pair, score on the test pair.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/7fa27c52926ab9e9.mp4"
+          >
+            <aside class="notes" data-markdown>Still a training score. The fix then needs three lines: split, fit on the training pair, score on the test pair.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/a1d3e4ecb97834ee.mp4"
+          >
+            <aside class="notes" data-markdown>Recap: seven things to know.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/4070afac4f5e0a20.mp4"
+          >
+            <aside class="notes" data-markdown>Ask the class to say the next point before it appears.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/7650847c5ad79e64.mp4"
+          >
+            <aside class="notes" data-markdown>Ask the class to say the next point before it appears.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/b445fe7238761815.mp4"
+          >
+            <aside class="notes" data-markdown>Ask the class to say the next point before it appears.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/34aa71df7cf8ba4f.mp4"
+          >
+            <aside class="notes" data-markdown>Ask the class to say the next point before it appears.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/66fb8c3aa95bea5e.mp4"
+          >
+            <aside class="notes" data-markdown>Ask the class to say the next point before it appears.</aside>
+        </section>
+        <section
+          data-background-size='contain'
+          data-background-color="#fbfaf7"
+          data-background-video="R2_T10_T15_Exam_Essentials_explainer-light_assets/a24af5b229f7fbb7.mp4"
+          >
+            <aside class="notes" data-markdown>Ask the class to say the next point before it appears.</aside>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/notes.js"></script>
+
+    <!-- To include plugins, see: https://revealjs.com/plugins/ -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.1/dist/plugin/markdown.js"></script>
+
+    <!-- <script src="index.js"></script> -->
+    <script>
+      Reveal.initialize({
+        /// The list of RevealJS plugins.
+        plugins: [ RevealMarkdown, RevealNotes ],
+        // The "normal" size of the presentation, aspect ratio will
+        // be preserved when the presentation is scaled to fit different
+        // resolutions. Can be specified using percentage units.
+        width: '100%',
+        height: '100%',
+        // Factor of the display size that should remain empty around
+        // the content
+        margin: 0.04,
+        // Bounds for smallest/largest possible scale to apply to content
+        minScale: 0.2,
+        maxScale: 2.0,
+        // Display presentation control arrows
+        controls: true,
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: true,
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+        // Display a presentation progress bar
+        progress: true,
+        // Display the page number of the current slide
+        // - true:    Show slide number
+        // - false:   Hide slide number
+        //
+        // Can optionally be set as a string that specifies the number formatting:
+        // - "h.v":   Horizontal . vertical slide number (default)
+        // - "h/v":   Horizontal / vertical slide number
+        // - "c":   Flattened slide number
+        // - "c/t":   Flattened slide number / total slides
+        //
+        // Alternatively, you can provide a function that returns the slide
+        // number for the current slide. The function should take in a slide
+        // object and return an array with one string [slideNumber] or
+        // three strings [n1,delimiter,n2]. See #formatSlideNumber().
+        slideNumber: 'c/t',
+        // Can be used to limit the contexts in which the slide number appears
+        // - "all":      Always show the slide number
+        // - "print":    Only when printing to PDF
+        // - "speaker":  Only in the speaker view
+        showSlideNumber: 'all',
+        // Use 1 based indexing for # links to match slide number (default is zero
+        // based)
+        hashOneBasedIndex: false,
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: false,
+        // Enable support for jump-to-slide navigation shortcuts
+        jumpToSlide: true,
+        // Push each slide change to the browser history.  Implies `hash: true`
+        history: false,
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+        // Optional function that blocks keyboard events when retuning false
+        //
+        // If you set this to 'focused', we will only capture keyboard events
+        // for embedded decks when they are in focus
+        keyboardCondition: null,
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+        // Enable the slide overview mode
+        overview: true,
+        // Vertical centering of slides
+        center: true,
+        // Enables touch navigation on devices with touch input
+        touch: true,
+        // Loop the presentation
+        loop: false,
+        // Change the presentation direction to be RTL
+        rtl: false,
+        // Changes the behavior of our navigation directions.
+        //
+        // "default"
+        // Left/right arrow keys step between horizontal slides, up/down
+        // arrow keys step between vertical slides. Space key steps through
+        // all slides (both horizontal and vertical).
+        //
+        // "linear"
+        // Removes the up/down arrows. Left/right arrows step through all
+        // slides (both horizontal and vertical).
+        //
+        // "grid"
+        // When this is enabled, stepping left/right from a vertical stack
+        // to an adjacent vertical stack will land you at the same vertical
+        // index.
+        //
+        // Consider a deck with six slides ordered in two vertical stacks:
+        // 1.1    2.1
+        // 1.2    2.2
+        // 1.3    2.3
+        //
+        // If you're on slide 1.3 and navigate right, you will normally move
+        // from 1.3 -> 2.1. If "grid" is used, the same navigation takes you
+        // from 1.3 -> 2.3.
+        navigationMode: 'default',
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+        // Turns fragments on and off globally
+        fragments: true,
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: true,
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+        // Flags if we should show a help overlay when the question-mark
+        // key is pressed
+        help: true,
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+        // Global override for autolaying embedded media (video/audio/iframe)
+        // - null:   Media will only autoplay if data-autoplay is present
+        // - true:   All media will autoplay, regardless of individual setting
+        // - false:  No media will autoplay, regardless of individual setting
+        autoPlayMedia: null,
+        // Global override for preloading lazy-loaded iframes
+        // - null:   Iframes with data-src AND data-preload will be loaded when within
+        //           the viewDistance, iframes with only data-src will be loaded when visible
+        // - true:   All iframes with data-src will be loaded when within the viewDistance
+        // - false:  All iframes with data-src will be loaded only when visible
+        preloadIframes: null,
+        // Can be used to globally disable auto-animation
+        autoAnimate: true,
+        // Optionally provide a custom element matcher that will be
+        // used to dictate which elements we can animate between.
+        autoAnimateMatcher: null,
+        // Default settings for our auto-animate transitions, can be
+        // overridden per-slide or per-element via data arguments
+        autoAnimateEasing: 'ease',
+        autoAnimateDuration: 1.0,
+        autoAnimateUnmatched: true,
+        // CSS properties that can be auto-animated. Position & scale
+        // is matched separately so there's no need to include styles
+        // like top/right/bottom/left, width/height or margin.
+        autoAnimateStyles: ['opacity', 'color', 'background-color', 'padding', 'font-size', 'line-height', 'letter-spacing', 'border-width', 'border-color', 'border-radius', 'outline', 'outline-offset'],
+        // Controls automatic progression to the next slide
+        // - 0:      Auto-sliding only happens if the data-autoslide HTML attribute
+        //           is present on the current slide or fragment
+        // - 1+:     All slides will progress automatically at the given interval
+        // - false:  No auto-sliding, even if data-autoslide is present
+        autoSlide: 0,
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+        // Use this method for navigation when auto-sliding (defaults to navigateNext)
+        autoSlideMethod: null,
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+        // Opens links in an iframe preview overlay
+        // Add `data-preview-link` and `data-preview-link="false"` to customize each link
+        // individually
+        previewLinks: false,
+        // Exposes the reveal.js API through window.postMessage
+        postMessage: true,
+        // Dispatches all reveal.js events to the parent window through postMessage
+        postMessageEvents: false,
+        // Focuses body when page changes visibility to ensure keyboard shortcuts work
+        focusBodyOnPageVisibilityChange: true,
+        // Transition style
+        transition: 'none', // none/fade/slide/convex/concave/zoom
+        // Transition speed
+        transitionSpeed: 'default', // default/fast/slow
+        // Transition style for full page slide backgrounds
+        backgroundTransition: 'none', // none/fade/slide/convex/concave/zoom
+        // The maximum number of pages a single slide can expand onto when printing
+        // to PDF, unlimited by default
+        pdfMaxPagesPerSlide: Number.POSITIVE_INFINITY,
+        // Prints each fragment on a separate slide
+        pdfSeparateFragments: true,
+        // Offset used to reduce the height of content within exported PDF pages.
+        // This exists to account for environment differences based on how you
+        // print to PDF. CLI printing options, like phantomjs and wkpdf, can end
+        // on precisely the total height of the document whereas in-browser
+        // printing has to end one pixel before.
+        pdfPageHeightOffset: -1,
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+        // The display mode that will be used to show slides
+        display: 'block',
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000
+      });
+      // Override SPACE to play / pause the video
+      Reveal.addKeyBinding(
+        {
+          keyCode: 32,
+          key: 'SPACE',
+          description: 'Play / pause video'
+        },
+        () => {
+          var currentVideos = Reveal.getCurrentSlide().slideBackgroundContentElement.getElementsByTagName("video");
+          if (currentVideos.length > 0) {
+            if (currentVideos[0].paused == true) currentVideos[0].play();
+            else currentVideos[0].pause();
+          } else {
+            Reveal.next();
+          }
+        }
+      );
+    </script>
+  
+<a id="theme-switch" href="#" title="Switch light / dark" style="position:fixed;top:10px;right:14px;z-index:50;
+ font:16px/1 sans-serif;padding:6px 9px;border-radius:6px;text-decoration:none;opacity:.55;
+ color:#1f2328;background:#fbfaf7;border:1px solid #1f232833">☾</a>
+<script>
+(function () {
+  var a = document.getElementById("theme-switch");
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    try { localStorage.setItem("explainer-theme", JSON.stringify(
+      {theme: "dark", day: new Date().toDateString()})); } catch (_) {}
+    location.href = "R2_T10_T15_Exam_Essentials_explainer-dark.html" + location.hash;
+  });
+})();
+</script>
+</body>
+</html>
